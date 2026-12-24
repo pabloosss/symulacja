@@ -34,9 +34,9 @@ header,.mapbar{background:#193e35;color:#fff4d6}header h1{font: bold 29px Georgi
 @media(max-width:1080px){#team button{flex-basis:210px}#chain span{display:none}}
 @media(max-width:650px){#chain div{width:100%;justify-content:space-between;font-size:11px}#chain button{padding:3px 7px}#stats article .icon{width:24px;height:24px}#chain b{width:58px}}
 </style>
-<main><header><h1><svg viewBox="0 0 40 44"><path fill="#edb85d" d="M1 1H39V28L20 43 1 28Z"/><path fill="#364534" d="M4 4H36V26L20 39 4 26Z"/><path stroke="#f8d987" stroke-width="3" fill="none" d="M20 34V10M20 28L11 21M20 22L29 15M20 17L11 10M20 12L26 7"/></svg>Brzeziny</h1><form><label>Ziarno <input id="worldSeed" name="seed" min="1" max="4294967295" type="number" required></label> <button>Nowa osada</button></form><button id="run" onclick="toggle()">▶ Start</button><button onclick="advance(1)">+ dzień</button><button onclick="advance(C.year)">+ rok</button><select id="speed" aria-label="Tempo"><option value=".5">× 0,5</option><option value="1" selected>× 1</option><option value="3">× 3</option><option value="10">× 10</option></select><button onclick="labels=!labels;this.textContent=labels?'Ukryj opisy':'Pokaż opisy';bubbles()">Ukryj opisy</button><button onclick="resetGame()">Od nowa</button></header>
+<main><header><h1><svg viewBox="0 0 40 44"><path fill="#edb85d" d="M1 1H39V28L20 43 1 28Z"/><path fill="#364534" d="M4 4H36V26L20 39 4 26Z"/><path stroke="#f8d987" stroke-width="3" fill="none" d="M20 34V10M20 28L11 21M20 22L29 15M20 17L11 10M20 12L26 7"/></svg>Brzeziny</h1><form><label>Ziarno <input id="worldSeed" name="seed" min="1" max="4294967295" type="number" required></label> <button>Nowa osada</button></form><button id="run" onclick="toggle()">▶ Start</button><button onclick="advance(1)">+ dzień</button><button onclick="advance(C.year)">+ rok</button><select id="speed" aria-label="Tempo"><option value=".5">× 0,5</option><option value="1" selected>× 1</option><option value="3">× 3</option><option value="10">× 10</option></select><button onclick="labels=!labels;this.textContent=labels?'Ukryj opisy':'Pokaż opisy';bubbles()">Pokaż opisy</button><button onclick="resetGame()">Od nowa</button></header>
 <div id="stats"></div><div id="chain" aria-label="Prywatne zapasy"></div><div class="dashboard"><div class="frame"><div class="mapbar"><b id="date"></b><span id="time"></span><div class="controls"><button aria-label="Oddal" onclick="zoom(.8)">−</button><button id="fit" title="Reset widoku" onclick="follow=0;view={x:0,y:0,zoom:1};camera()">100%</button><button aria-label="Przybliż" onclick="zoom(1.25)">+</button></div></div>
-<div id="scene"><svg id="world" viewBox="0 0 1100 550" xmlns="http://www.w3.org/2000/svg"><g id="land"></g><g id="plots"></g><g id="spots"></g><g id="district"></g><g id="actors"></g><g id="signals" pointer-events="none"></g><g id="fx" pointer-events="none"></g></svg><div id="bubbles"></div></div>
+<div id="scene"><svg id="world" viewBox="0 0 1100 550" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="meadow" x2=".28" y2="1"><stop stop-color="#88ac58"/><stop offset=".48" stop-color="#c1cc73"/><stop offset="1" stop-color="#86af5c"/></linearGradient><linearGradient id="soil" x2="1" y2="0"><stop stop-color="#804324"/><stop offset=".45" stop-color="#c48950"/><stop offset="1" stop-color="#98522c"/></linearGradient></defs><g id="land"></g><g id="plots"></g><g id="spots"></g><g id="district"></g><g id="actors"></g><g id="signals" pointer-events="none"></g><g id="fx" pointer-events="none"></g></svg><div id="bubbles"></div></div>
 <div id="live" onclick="openSite(10)"></div></div><aside class="rail"><h2>Co robią mieszkańcy?</h2><div class="tracker"><small>Wybierz osobę, aby ją śledzić. Drugi klik oddala mapę.<br><b style="color:#287851">● Praca</b>　<b style="color:#316c90">● Droga</b>　<b style="color:#ae3d22">● Głód</b></small><div id="team"></div></div><details><summary>Wykresy i rozbudowa</summary><button id="popGraph" onclick="graphInfo('pop')"></button><button id="foodGraph" onclick="graphInfo('food')"></button><div class="chartMenu"><label>Cena na targu<select id="selectPrice" onchange="selected=+this.value;render()"></select></label></div><button id="priceGraph" onclick="graphInfo('price')"></button><button id="nextBuild" onclick="tab=9;render();$('panel').scrollIntoView()"></button></details></aside></div><div id="stores"></div><nav id="tabs"></nav><section id="panel"></section>
 <footer><span id="info"></span><button onclick="download()">Pobierz stan JSON</button></footer>
 <details><summary>Tryb Boga · podatki i zdarzenia</summary><p class="bar">Podatek od sprzedaży i płac <input id="rate" type="number" min="0" max="60" value="10" onchange="tax=Math.round(Math.max(0,Math.min(60,+this.value)));this.value=tax;eventLog('Podatek '+tax+'%');render()"> % <button onclick="dry=30;eventLog('Susza na 30 dni');render()">Susza na 30 dni</button><button onclick="dry=0;render()">Zakończ suszę</button></p>Wybierz osobę w tabeli, żeby przekazać jej pieniądze ze skarbca lub zakończyć jej życie.</details>
@@ -194,7 +194,7 @@ let d=s.t*(speed||205),part=segments.find(k=>k.begin+k.d>d)
 x.walk=!!part&&s.t<s.duration
 if(!x.walk){x.pos=dest;if(!x.working)x.action='Na miejscu';continue}
 let f=(d-part.begin)/part.d
-x.pos=part.p.map((v,i)=>v+(part.z[i]-v)*f)
+if(part.z[0]!==part.p[0])x.facing=Math.sign(part.z[0]-part.p[0]);x.pos=part.p.map((v,i)=>v+(part.z[i]-v)*f)
 }}
 const capacity=()=>Math.max(C.baseCapacity,Math.ceil(people.length/C.breadYield))
 const jobProduct=[-1,0,1,3,5,4,6,2,-1,-1,-1,-1,8,9,10,11]
@@ -500,14 +500,14 @@ const oval=(x,y,w,h,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fi
 const dark='#513830',wood='#94603d',cream='#ffe4ad',shadow='#35563855'
 function tree(x,y,k){
 let c=['#23614c','#40793e','#226452'][rnd(3)]
-return at(x,y,oval(4,0,22,6,shadow)+rect(-4,-24,8,24,wood)+many(3,i=>at(0,-i*14,path('M-22 -9L0 -47 22 -9Z',c)+path('M-22 -9L0 -47 -3 -17Z','#69a553'))),k)}
+return at(x,y,oval(4,0,22,6,shadow)+rect(-4,-24,8,24,wood)+many(3,i=>at(0,-i*14,path('M-22 -9L0 -47 22 -9Z',c)+path('M-22 -9L0 -47 -3 -17Z','#80b954')+path('M0 -47L22 -9L12 -14L6 -12Z','#144f3d88'))),k)}
 function house(color){
 return oval(6,0,63,9,shadow)+rect(-46,-48,92,48,dark)+rect(-42,-43,84,38,cream)+rect(-33,-83,13,38,wood)+rect(-36,-85,19,6,dark)+path('M-58 -39L-36 -76H36L58 -39Z',dark)+path('M-56 -45L-35 -79H35L56 -45Z',color)+many(3,i=>rect(-38-i*6,-75+i*11,76+i*12,2,'#ffffff33'))+many(3,j=>many(7,i=>rect(-33+i*10-j*3,-72+j*11,8,7,i%2?'#ffffff16':'#371c1322',2)))+rect(-42,-39,84,5,'#5b332947')+rect(-11,-31,22,31,dark,3)+rect(-7,-27,14,26,wood)+rect(2,-16,3,3,'#ffcb52')+[-34,19].map(x=>rect(x,-30,15,17,dark)+rect(x+3,-27,9,9,'#efa846')+rect(x+6,-27,2,10,dark)+rect(x-2,-12,19,3,wood)+many(4,j=>oval(x+j*4,-12,2,2,j%2?'#cd4931':'#fff0bb'))).join('')}
 function sign(t,x,y){return at(x,y,rect(-43,-14,86,20,'#203c31',6)+'<text text-anchor="middle" fill="#fff5d5" font-size="12" font-weight="600">'+t+'</text>')}
 function farm(green){return rect(-73,-78,146,80,'#84552e',5)+many(6,j=>rect(-70,-75+j*13,140,9,'#af7641')+many(11,i=>at(-63+i*12,-67+j*13,green?oval(0,0,6,4,'#497541')+oval(-2,-2,4,3,'#9cc945'):path('M-4 0L-6 -10 -1 -5 1 -14 3 -6 6 -10 4 0Z',rnd(2)?'#ffcd46':'#ffe582'))))}
 function fence(){return rect(-70,-12,140,5,wood)+many(8,i=>rect(-71+20*i,-19,5,21,'#d4a266'))}
 function build(){
-let s=rect(0,0,1100,550,'#a8b964')+many(175,i=>oval(rnd(1100),rnd(550),rnd(40)+10,rnd(18)+4,'#69954b44'))+many(950,i=>rect(rnd(1100),rnd(550),rnd(6)+2,2,['#7ca557','#bfd574','#fff0a5'][rnd(3)]))
+let s=rect(0,0,1100,550,'url(#meadow)')+many(175,i=>oval(rnd(1100),rnd(550),rnd(40)+10,rnd(18)+4,'#69954b44'))+many(950,i=>rect(rnd(1100),rnd(550),rnd(6)+2,2,['#7ca557','#bfd574','#fff0a5'][rnd(3)]))
 s+=many(210,i=>at(i*173%1090,48+i*313%492,path('M-4 -5L0 0L2 -7M0 0L5 -4','#56873e88',1.5)+(i%4?'':oval(2,-7,2,2,i%8?'#fff5ce':'#f7bc42'))))
 s+='<g id="seasonTint"></g>'
 let river='M1038 -20Q1120 95 1064 212T1064 405L1040 590'
@@ -515,8 +515,10 @@ s+=path(river,'#658e60',70)+path(river,'#b4d9b7',55)+path(river,'#52b5bc',48)+pa
 s+=many(26,i=>at(1064+13*Math.sin(i*.4),22*i,path('M-7 0Q-2 3 6 0','#fffde177',2)))
 let roads=ys.map(y=>'M80 '+y+'H1020').join('')+xs.map(x=>'M'+x+' 153V493').join('')
 s+=path(roads,'#ae985e',35)+path(roads,'#e1c080',31)+path(roads,'#eacc93',23)
+s+=path(roads,'#fff0bd45',13)+many(93,i=>at(92+i*47%920,ys[i%3]+(i%2?10:-10),oval(0,0,4,2,'#b49460')+oval(-1,-1,3,1.4,'#ecd39c')))
 s+=many(340,i=>i%2?rect(xs[rnd(5)]+rnd(22)-11,152+rnd(340),4,2,'#c7a670'):rect(86+rnd(920),ys[rnd(3)]+rnd(24)-12,5,2,'#c7a670'))
 s+=many(52,i=>tree(i*22,25+rnd(17),.8))+many(22,i=>tree(rnd(56),i*26,.85))
+s+=many(5,i=>at(xs[i]-57,451,at(0,0,fence(),.55)+many(6,j=>at(j*11-32,-12,oval(0,0,7,6,'#4e823d')+oval(-2,-2,5,4,'#86aa47')+oval(1,-4,2,2,j%2?'#fff6bb':'#f67b46')))))
 s+=rect(392,300,316,72,'#e5c992',13)+at(649,265,house('#765038'),.60)+sign('Skład',649,282)
 s+=at(550,110,house('#505d78')+[-64,39].map(x=>rect(x,-61,27,61,'#697475')+rect(x,-61,20,59,'#b2b6aa')+rect(x+8,-44,5,13,dark)+many(3,i=>rect(x+i*10,-68,7,10,'#b2b6aa'))).join('')+rect(0,-101,3,29,dark)+path('M3 -101H31L22 -93 31 -86H3Z','#bd4038'))
 s+=at(954,112,at(0,-58,fence())+many(3,i=>at(i*41-48,-17-i%2*14,rect(-11,-3,4,10,dark)+rect(8,-3,4,10,dark)+rect(-15,-18,30,17,cream,6)+rect(-8,-18,11,11,dark,4)+rect(9,-20,12,14,dark,3)))+fence())
@@ -533,22 +535,38 @@ $('spots').innerHTML=sites.slice(0,10).map(([u,v],i)=>hot(i,u,v-21,i===9?130:153
 const colors=['#8c396e','#c44635','#3067a7','#e8e4d7','#ae4928','#337f70','#855631','#5780a0','#476333','#ae5980']
 function sprite(x){
 let color=colors[(x.id-1)%10],hair=['#492d28','#9a4a27','#efac50'][x.id%3]
-return '<g class="walker" id="w'+x.id+'" onclick="inspect('+x.id+')" tabindex="0" onkeydown="if(event.key===\'Enter\')inspect('+x.id+')"><title></title>'+rect(-19,-46,38,52,'transparent')+oval(0,1,13,4,'#30403055')+'<g class="body">'+rect(-7,-10,5,11,dark)+rect(2,-10,5,11,dark)+rect(-11,-22,22,11,color,4)+rect(-11,-15,4,6,'#f4b77a')+rect(7,-15,4,6,'#f4b77a')+rect(-8,-23,16,16,color,2)+rect(-8,-12,16,3,dark)+rect(-2,-12,4,3,'#ffc554')+rect(-9,-37,18,15,hair,3)+rect(-7,-33,14,12,'#ffd098',3)+rect(-5,-30,3,4,dark)+rect(3,-30,3,4,dark)+(x.job==0?path('M-10 -35L-11 -45 -4 -40 0 -46 5 -40 10 -45 9 -35Z','#ffcb32'):x.job==1||x.job==2?rect(-13,-36,26,4,'#d39333')+rect(-8,-42,16,7,'#ffdb68'):x.f?rect(-8,-39,16,4,color):'')+'</g><g class="gear"></g><text y="17" text-anchor="middle" font-size="12" font-weight="700" fill="white" stroke="#283c2e" stroke-width="3" paint-order="stroke">'+x.name+'</text></g>'}
+return '<g class="walker" id="w'+x.id+'" onclick="inspect('+x.id+')" tabindex="0" onkeydown="if(event.key===\'Enter\')inspect('+x.id+')"><title></title>'+rect(-19,-46,38,52,'transparent')+oval(0,1,13,4,'#30403055')+'<ellipse class="halo" rx="17" ry="6" fill="none" stroke="#fff094" stroke-width="2"/><g class="look"><g class="body">'+rect(-8,-10,7,12,'#462d22',2)+rect(2,-10,7,12,'#462d22',2)+rect(-11,-22,22,11,color,4)+rect(-11,-15,4,6,'#f4b77a')+rect(7,-15,4,6,'#f4b77a')+rect(-8,-23,16,16,color,2)+rect(-8,-12,16,3,dark)+rect(-2,-12,4,3,'#ffc554')+(x.job===3||x.job===7||x.job===6?rect(-6,-22,12,12,x.job===6?'#834325':'#fff4d8',2):path('M-7 -22L6 -11','#703e26',3))+rect(-10,-38,20,16,hair,5)+rect(-7,-33,14,12,'#ffd098',3)+rect(-5,-30,3,4,dark)+rect(3,-30,3,4,dark)+rect(-2,-24,4,1,'#a24e27')+(x.job===3?many(3,j=>oval(-6+j*6,-39-j%2*3,6,6,'#fff9e6'))+rect(-9,-38,18,4,cream):x.job===4?rect(-10,-42,20,8,'#b23321',4)+rect(-11,-37,23,3,'#fd8754')+path('M-8 -27L0 -19L8 -27V-22L0 -17L-8 -22Z',hair):x.job===7?rect(-10,-40,20,6,cream,3):x.job===6?rect(-10,-41,19,7,'#72452e',3)+rect(3,-36,11,3,wood):x.job==0?path('M-10 -35L-11 -45 -4 -40 0 -46 5 -40 10 -45 9 -35Z','#ffcb32'):x.job==1||x.job==2?rect(-13,-36,26,4,'#d39333')+rect(-8,-42,16,7,'#ffdb68'):x.f?rect(-8,-39,16,4,color):'')+'</g><g class="gear"></g></g><text y="17" text-anchor="middle" font-size="12" font-weight="700" fill="white" stroke="#283c2e" stroke-width="3" paint-order="stroke">'+x.name+'</text></g>'}
 const cargoColors=['#edb537','#ba773a','#e9dfbc','#da862e','#d1edef','#b6743d','#697583','#814625','#628ca9','#b73324','#efbb27','#bd8975']
 function cargo(i){
-if(i===5)return many(3,j=>rect(-13,-j*6-4,25,6,wood,2)+oval(10,-j*6-1,4,3,'#ecc181'))
-return rect(-9,-12,18,14,dark,3)+rect(-7,-11,14,11,cargoColors[i],2)+rect(-8,-7,16,2,cream)}
+if(i===5)return many(3,j=>rect(-16,-j*6-4,30,6,'#65371e',2)+rect(-15,-j*6-3,26,2,'#be7941')+oval(12,-j*6-1,4,3,'#ffcf83')+oval(12,-j*6-1,2,1.5,'#aa642a'))+rect(-6,-16,3,18,'#e3b564')
+if(i===0)return many(7,j=>'<g transform="rotate('+(j*8-24)+')">'+rect(-1,-22-j%2*4,2,27,'#c68623')+oval(0,-20-j%2*4,2.4,6,j%2?'#ffbf2f':'#ffe679')+'</g>')+rect(-7,-8,14,4,'#a24a24',1)
+if(i===2)return path('M-6 -23H6L4 -17Q21 3 6 3H-6Q-20 3 -4 -17Z','#ffefc8')+rect(-6,-18,12,3,wood)+path('M0 0V-12M0 -4L-5 -9M0 -6L5 -11','#ac742f',2)
+if([1,3,9,11].includes(i))return many(3,j=>at(j*8-8,j===1?-8:-4,i===3?oval(0,-5,5,11,'#e38a2c')+path('M-3 -10L2 -13M-3 -5L2 -8',cream,2):i===11?rect(-2,-6,4,8,cream)+oval(0,-7,6,4,'#98432c'):oval(0,-5,5,6,i===9?'#eb452a':'#d99b51')+(i===9?oval(2,-11,3,2,'#50902b'):oval(-2,-6,1,1,wood))))+path('M-15 -6H15L11 4H-11Z','#90502a')+rect(-15,-6,30,3,'#efb058')+rect(-11,0,22,2,'#c98940')
+return '<svg x="-14" y="-24" width="28" height="28" viewBox="0 0 32 32">'+badge(i).split('true">')[1]
+}
 function tool(x,f){
-let k=x.task.kind,swing=Math.sin(f*8*Math.PI)
-let handle=rect(-2,-24,4,29,wood)
-let item={rod:handle+path('M0 -24L18 6','#435455',1),axe:handle+path('M0 -23L13 -28V-15L0 -18Z','#e7ecf0'),hoe:handle+rect(-3,-25,14,5,'#c7ccd1'),hammer:handle+rect(-7,-24,15,8,dark),milk:rect(-6,-3,14,12,'#bacbd6')+rect(-6,-4,14,3,'white'),bake:oval(0,-5,12,7,'#eb9c32')+path('M-3 -10L1 -3M2 -10L6 -3',cream,2),mill:cargo(2),list:rect(-5,-12,12,17,cream)+rect(-3,-9,8,2,dark)+rect(-3,-5,8,2,dark)}[k]
-return '<g transform="translate(10 '+(-16+swing*3)+') rotate('+(['axe','hoe','hammer'].includes(k)?50+swing*52:12*swing)+')">'+item+'</g>'}
+let t=x.task,k=t.kind,p=f*5%1,s=(1-Math.cos(p*6.283))/2
+let hand=oval(0,0,3.8,3.8,'#ffcd8e'),arm=(u,v)=>path('M6 -20L'+u+' '+v,'#523723',7)+path('M6 -20L'+u+' '+v,'#ffca88',4)+at(u,v,hand)
+let dust=(c,y)=>many(5,j=>oval(19+j*2+10*(p-.5),y-38*(p-.5)*(1-p)-j%2*3,1.6,1,c))
+if(['axe','hammer','hoe'].includes(k)){
+let a=k==='axe',h=k==='hammer',u=9+4*s,v=-24+11*s
+let head=a?path('M-4 -16L-6 -22L7 -26Q11 -20 8 -13Z','#50606a')+path('M5 -25L8 -26Q12 -19 8 -13L5 -14Z','#eff9fa'):h?rect(-6,-17,13,7,'#47525b',1)+rect(4,-17,3,7,cream):t.verb==='Zbiory'&&x.job===1?path('M0 -17Q17 -20 7 -5Q12 -16 0 -12Z','#f4f6df'):path('M-2 -18H10V-13H-2Z','#a7c7cf')
+return (h?rect(10,-6,26,6,wood)+rect(10,-7,26,3,'#dfa762'):'')+arm(u,v)+'<g transform="translate('+u+' '+v+') rotate('+(-30+s*(a?135:152))+')">'+rect(-2,a?-21:-16,4,a?26:21,'#66361c')+rect(-1,a?-21:-16,1.6,20,'#db9247')+head+hand+'</g>'+(p>.45&&p<.89?dust(a||h?'#ffe09b':'#8c522d',a?-10:-4):'')}
+if(t.water)return arm(12,-14)+rect(10,-20,15,12,'#528997',2)+path('M22 -13L32 -19','#467381',4)+many(6,j=>oval(32+j%3*2,-17+(j*3+f*160)%18,1,2,'#a8f4ff'))
+if(k==='bake')return arm(12,-14)+at(12+9*s,-13,rect(-8,0,33,3,wood)+oval(21,-1,13,3,'#b67b45')+oval(21,-5,10,5,'#ffb239')+path('M16 -5L19 -9M22 -5L25 -9',cream,2))
+if(k==='mill')return at(20,0,cargo(2),.8)+arm(13,-23)+at(14,-22,cargo(0),.55)+many(7,j=>oval(18+j%3*2,-24+(j*3+f*95)%14,1,1,'#fff4c9'))
+if(k==='milk')return arm(13,-20+s*5)+path('M13 -16L16 -6',x.job===14?'#ffba24':'white',2)+path('M7 -10H25L22 1H10Z','#607e8b')+oval(16,-10,9,3,x.job===14?'#ffb738':'#fff')
+if(k==='rod')return arm(12,-17)+path('M10 -13L34 -40','#8b4926',3)+path('M34 -40L38 '+s,'#fdf9dd',1)+oval(38,s,3,2,'#e55736')
+if(t.verb==='Odpoczynek')return ''
+if(t.care)return at(10,-24-s*5,path('M0 6C-18 -6 -3 -12 0 -5C4 -12 17 -6 0 6','#ff6056'))
+return arm(10,-14)+at(12,-13+s*2,rect(-6,-11,14,16,cream,2)+many(3,j=>rect(-4,j*4-8,9,1,wood))+path('M2 -1L11 -11',dark,2))
+}
 function farmView(j,f){
 let worker=people.find(x=>!workSite(x)&&x.task?.side==null&&x.working&&x.job===j&&x.task.verb!=='Zbieranie bulw'&&x.task.kind==='hoe')
 let progress=worker?f:0
 return at(sites[j][0],111,rect(-73,-78,146,80,'#84552e',5)+many(11,i=>{
 let level=(fields[j]+(i<progress*11?1:0))%6
-return at(i*12-62,0,rect(-5,-76,10,75,'#ac7244')+(level?many(6,n=>at(0,-7-12*n,j===2?oval(0,0,6,4,'#497541')+oval(-2,-2,4,3,'#a1cf55'):path('M-4 0L-6 -10 -1 -5 1 -14 3 -6 6 -10 4 0Z',level===5?'#ffcd46':'#93c74c'),.37+level*.13)):''))
+return at(i*12-62,0,rect(-5,-76,10,75,'url(#soil)')+(level?many(6,n=>at(0,-7-12*n,j===2?oval(0,0,6,4,'#497541')+oval(-2,-2,4,3,'#a1cf55'):path('M-4 0L-6 -10 -1 -5 1 -14 3 -6 6 -10 4 0Z',level===5?'#e9a226':'#93c74c')+(level===5?oval(0,-10,2,6,'#ffdf64')+oval(-4,-7,1.7,4,'#fff09a'):''),.37+level*.13)):''))
 }))}
 let terrainKey=''
 function draw(){
@@ -569,11 +587,14 @@ init(x)
 let el=$('w'+x.id),[u,v]=x.pos
 let farm=x.task?.side==null&&x.working&&(x.job===1||x.job===2)&&(x.task.kind==='hoe'||x.task.water)&&x.task.verb!=='Zbieranie bulw'
 let step=x.walk||farm?Math.sin(clock*16+x.id):0
-el.setAttribute('transform','translate('+u+' '+v+') scale('+(adult(x)?1:.77)+')')
-let body=el.querySelector('.body')
+el.setAttribute('transform','translate('+u+' '+v+') scale('+(adult(x)?1.19:.85)+')')
+let body=el.querySelector('.body'),dir=x.walk&&!x.working?x.facing||1:1
+el.querySelector('.look').setAttribute('transform','scale('+dir+' 1)')
+el.querySelector('.halo').style.opacity=follow===x.id?1:0
 body.setAttribute('transform','translate(0 '+(-Math.abs(step)*2)+') rotate('+(step*5+(x.working?Math.sin(f*8*Math.PI)*8:0))+')')
 body.children[0].setAttribute('y',-10+step*3);body.children[1].setAttribute('y',-10-step*3)
-el.querySelector('.gear').innerHTML=x.working?tool(x,f):x.load.length?at(14,-12,cargo(x.load[0][0])+rect(5,-23,18,13,'#254535',3)+'<text x="14" y="-13" fill="white" text-anchor="middle" font-size="10">'+x.load[0][1]+'</text>'):''
+let items=[...new Set(x.load.map(a=>a[0]))]
+el.querySelector('.gear').innerHTML=x.working?tool(x,f):items.length?at(7,-8-Math.abs(step)*2,items.map((i,j)=>at(j*17-(items.length-1)*8,0,cargo(i),items.length>1?.75:.93)).join('')+oval(-10,-5,3,3,'#ffcd91')+oval(10,-5,3,3,'#ffcd91')):x.walk?oval(9+step*4,-14,3,3,'#ffcd91'):''
 el.firstChild.textContent=label(x)+' • '+x.action+' • '+loadText(x)+' • '+fmt(x.c)}
 signals();$('wheel').setAttribute('transform','rotate('+spin+')')
 $('fx').innerHTML=deals.map(d=>{
@@ -957,7 +978,7 @@ if(i===2)return openSite(0)
 if(i===4)return graphInfo('food')
 showInfo('Obieg monet','<p>Portfele '+fmt(cash())+' + skarbiec '+fmt(bank)+' = '+fmt(cash()+bank)+' monet.</p>'+table('Osoba|Monety',people.slice().sort((a,b)=>b.c-a.c).map(x=>[label(x),fmt(x.c)])))}
 
-let follow=0,labels=true,mapScale=1
+let follow=0,labels=false,mapScale=1
 function watchPerson(id){
 follow=follow===id?0:id
 if(follow)view.zoom=Math.max(1.6,view.zoom)
@@ -972,11 +993,11 @@ if(x.walk&&stage?.title==='Droga do pracy')return 'Idzie → '+x.task.verb
 return activity(x)[0]}
 function bubbles(){
 let w=$('scene').clientWidth,h=$('scene').clientHeight
-if(!w)return
+if(!w||!labels){$('bubbles').innerHTML='';return}
 let used=[],out=''
 for(let x of people.slice().sort((a,b)=>Number(b.id===follow)-Number(a.id===follow))){
 let focus=x.id===follow
-if(!labels&&!focus)continue
+if(!labels)continue
 let u=view.x+x.pos[0]*mapScale,v=view.y+x.pos[1]*mapScale
 if(u<0||u>w||v<0||v>h+10)continue
 let t=realAction(x),width=Math.min(w-8,Math.max(92,t.length*6.2+16)),l=Math.max(4,Math.min(w-width-4,u-width/2))
