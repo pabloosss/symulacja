@@ -113,9 +113,9 @@ header,.mapbar{background:#193e35;color:#fff4d6}header h1{font: bold 29px Georgi
 <div id="scene"><svg id="world" viewBox="0 0 1100 550" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="meadow" x2=".28" y2="1"><stop stop-color="#88ac58"/><stop offset=".48" stop-color="#c1cc73"/><stop offset="1" stop-color="#86af5c"/></linearGradient><linearGradient id="soil" x2="1" y2="0"><stop stop-color="#804324"/><stop offset=".45" stop-color="#c48950"/><stop offset="1" stop-color="#98522c"/></linearGradient></defs><g id="land"></g><g id="plots"></g><g id="spots"></g><g id="district"></g><g id="depots"></g><g id="actors"></g><g id="signals" pointer-events="none"></g><g id="fx" pointer-events="none"></g><rect id="shade" pointer-events="none" width="100%" height="100%" fill="#101c47" fill-opacity=".72"/><g id="lamps" pointer-events="none"></g></svg><div id="bubbles"></div></div>
 <div id="pulse"></div><div id="legend14"><b>✓</b> Zielony pasek oznacza pełną partię. Kliknij magazyn przy zakładzie, aby zobaczyć zapasy.</div><div id="live" onclick="openSite(10)"></div></div><aside class="rail"><h2>Co robią mieszkańcy?</h2><div class="tracker"><small>Wybierz osobę, aby ją śledzić. Drugi klik oddala mapę.<br><b style="color:#287851">● Praca</b>　<b style="color:#316c90">● Droga</b>　<b style="color:#ae3d22">● Głód</b></small><div id="team"></div></div><details><summary>Wykresy i rozbudowa</summary><button id="popGraph" onclick="graphInfo('pop')"></button><button id="foodGraph" onclick="graphInfo('food')"></button><div class="chartMenu"><label>Cena na targu<select id="selectPrice" onchange="selected=+this.value;render()"></select></label></div><button id="priceGraph" onclick="graphInfo('price')"></button><button id="nextBuild" onclick="tab=9;render();$('panel').scrollIntoView()"></button></details></aside></div><div id="stores"></div><nav id="tabs"></nav><section id="panel"></section>
 <footer><span id="info"></span><button onclick="download()">Pobierz stan JSON</button></footer>
-<details><summary>Tryb Boga · podatki i zdarzenia</summary><p class="bar">Podatek od sprzedaży i płac <input id="rate" type="number" min="0" max="60" onchange="tax=Math.round(Math.max(0,Math.min(60,+this.value)));this.value=tax;eventLog('Podatek '+tax+'%');render()"> % <button onclick="dry=30;eventLog('Susza na 30 dni');render()">Susza na 30 dni</button><button onclick="dry=0;render()">Zakończ suszę</button></p>Wybierz osobę w tabeli, żeby przekazać jej pieniądze ze skarbca lub zakończyć jej życie.</details>
+<details><summary>Tryb Boga · podatki i zdarzenia</summary><p class="bar">Podatek od marży i płac <input id="rate" type="number" min="0" max="60" onchange="tax=Math.round(Math.max(0,Math.min(60,+this.value)));this.value=tax;eventLog('Podatek '+tax+'%');render()"> % <button onclick="dry=30;eventLog('Susza na 30 dni');render()">Susza na 30 dni</button><button onclick="dry=0;render()">Zakończ suszę</button></p>Wybierz osobę w tabeli, żeby przekazać jej pieniądze ze skarbca lub zakończyć jej życie.</details>
 <details><summary>Zasady i uproszczenia modelu</summary><p>Rok ma 120 dni. Dwa gospodarstwa zbierają co 6 dni co najmniej 48 jednostek pszenicy i 24 ziemniaki, zimą korzystają z zapasów. Susza zostawia 12% zwykłego plonu przed zaokrągleniem. Podlewanie zwiększa ten plon o 60%. Młyn miele ziarno na mąkę, piekarnia wypieka dwa chleby z jednej mąki i zużywa drewno. Jedna sztuka jedzenia wystarcza na dzień. Po 3 dniach głodu dorośli mogą szukać dzikich bulw poza zimą i suszą. Po 12 dniach bez posiłku następuje śmierć.</p>
-<p>Rodzice najpierw rezerwują porcje dla dzieci, dokupują brakujące jedzenie i karmią je w domu. Sierotom pomaga dorosły opiekun. Przy zakupie posiłku mieszkańcy uwzględniają preferencje i cenę. Kupiec uzupełnia braki innymi dostępnymi produktami. Ceny reagują stopniowo na oferty i zamówienia. Sprzedawcy pokrywają materiały, zużycie narzędzi i podatek. Składka od nadwyżek i dywidendy wspierają obieg pieniądza. Podatek od wartości transakcji po zaokrągleniu do grosza trafia do skarbca. Skarbiec płaci robotnikom za prace publiczne i pomaga głodnym. Narzędzia zwiększają wydajność, meble i narzędzia zużywają się. Zasoby lasu i pastwisk odnawiają się automatycznie.</p>
+<p>Rodzice najpierw rezerwują porcje dla dzieci, dokupują brakujące jedzenie i karmią je w domu. Sierotom pomaga dorosły opiekun. Przy zakupie posiłku mieszkańcy uwzględniają preferencje i cenę. Kupiec uzupełnia braki innymi dostępnymi produktami. Ceny reagują stopniowo na oferty i zamówienia. Sprzedawcy pokrywają materiały, zużycie narzędzi i podatek. Składka od nadwyżek i dywidendy wspierają obieg pieniądza. Przy sprzedaży prywatnej podatek obejmuje tylko dodatnią marżę po kosztach materiałów i zużyciu narzędzi. Od płac pobierany jest od całej kwoty. Skarbiec płaci robotnikom za prace publiczne i pomaga głodnym. Narzędzia zwiększają wydajność, meble i narzędzia zużywają się. Zasoby lasu i pastwisk odnawiają się automatycznie.</p>
 <p>Skarbiec zachowuje ostatnie 20 monet na budowę, wstrzymując zapomogi i zakupy do spichlerza. Po dwóch dniach głodu, gdy spichlerz jest pusty, sąsiedzi przekazują nadwyżki ponad własne rezerwacje i dwie dodatkowe porcje. Spichlerz królewski kupuje nadwyżki i wydaje porcje brakujące do kolacji, zaczynając od dzieci. Zadowolenie to średnia ważona. Wyżywienie ma wagę 55, komfort i rezerwa gotówki po 15, bliscy 10, a narzędzia 10 dla korzystających z nich zawodów. Wizyta w kościele daje do 7 punktów zadowolenia przez 3 dni. W niedzielę o 07:00 rozpoczyna się nabożeństwo. Kasa parafii jest częścią obiegu pieniądza. Każda osoba potrzebuje jednej porcji dziennie.</p><p>Dorośli dobierają się w pary z wykluczeniem wspólnych rodziców i dziadków oraz bezpośrednich przodków. Ciąża trwa 90 dni. Spadek otrzymują żyjące dzieci, potem partner lub rodzic. Bez spadkobiercy gotówka trafia do skarbca, rzeczy do najuboższego. Dorosły zastępuje brakującego specjalistę. Postacie idą do pracy, uczestnicy wymiany odwiedzają targ i wszyscy wracają do domów. Magazyny przy zakładach są oddzielone od zapasów domowych. Wysyłka obejmuje wyłącznie pełne partie. Klienci mogą odebrać surowce osobiście, zanim kupiec skupi nadwyżki. Materiały trzeba pobrać i przynieść, a produkt odłożyć przed sprzedażą. Na targu zmienia się właściciel zapasów po spotkaniu. Płace publiczne i zapomogi wypłaca skarbiec automatycznie. Decyzje opierają się na regułach. Budynki są wspólne. Przyciski + dzień i + rok pomijają animacje. Gra działa w pamięci otwartej karty. JSON to raport, bez funkcji wczytywania.</p></details></main>
 <dialog id="modal"><button style="float:right" onclick="modal.close()">Zamknij</button><div id="person"></div></dialog>
 <script>
@@ -150,9 +150,11 @@ people.push(x);return x}
 names.forEach((n,i)=>{let x=add(n,i%2,C.ages[i],i<10?i:i===13?20:i+6,C.startCash[i])})
 const by=id=>people.find(x=>x.id===id),label=x=>x?x.name+' #'+x.id:'Skarbiec',adult=x=>x.age>=C.adult*C.year,stock=i=>sum(people,x=>x.g[i])+fullQty(i),cash=()=>sum(people,x=>x.c)
 function eventLog(t){events.unshift([day,t]);if(events.length>300)events.pop()}
-function transfer(a,b,n,why,taxable=false){
+function levy(value,cost=0){return Math.round(Math.max(0,value-cost)*tax/100)}
+function basis(b,i,k){return (b.cost[i]+b.wear[i])*k}
+function transfer(a,b,n,why,taxable=false,cost=0){
 if(n<=0||n>(a?a.c:bank)||a===b)return false
-let fee=taxable?Math.round(n*tax/100):0
+let fee=taxable?levy(n,cost):0
 if(!a&&b&&taxable)b.today+=n-fee;if(a)a.c-=n;else bank-=n
 if(b)b.c+=n-fee;else bank+=n
 bank+=fee;taxes+=fee;if(taxable)volume+=n
@@ -163,17 +165,18 @@ const dot=(a,v)=>sum(a,([i,n])=>v[i]*n)
 const needMaterials=(i,n=1)=>i===15?[[12,n*C.smokeMeat/C.sausageYield],[5,n*C.smokeWood/C.sausageYield]]:i===13?[[1,n/C.soup],[12,n/C.soup]]:i===14?[[2,n/C.rolls],[5,Math.ceil(n/C.rolls/capacity())]]:i===2?[[0,n]]:i===3?[[2,n/C.breadYield],[5,Math.ceil(n/C.breadYield/capacity())]]:i===6?[[5,C.woodPerTool*n]]:i===7?[[5,C.woodPerFurniture*n]]:[]
 function margin(x,t){
 let sales=dot(t.out,prices),inputs=dot(t.input,prices)
-return sales-Math.round(sales*tax/100)-inputs-(x.g[6]?prices[6]/CONFIG.toolLife:0)}
+let cost=inputs+(x.g[6]?prices[6]/CONFIG.toolLife:0)
+return sales-cost-levy(sales,cost)}
 function price(x,i){
 let ask=prices[i]
 if(x){
 if(x.job===16&&x.cost[i]>0)return shelf(x,i)
 let over=supply(x,i)/(1+forecastSales[i]*C.stockDays)
 ask*=1+.09*(1-over)/(1+over)
-let b=x.job===16?x:source(x,i)||x;ask=Math.max(ask,Math.ceil((b.cost[i]+b.wear[i])/(1-tax/100)))}
+let b=x.job===16?x:source(x,i)||x;ask=Math.max(ask,Math.ceil(basis(b,i,1)+1))}
 return Math.max(C.defaultPriceStep,Math.round(ask))}
 function dealCost(x,i,k,p,publicSale,b=x){
-x.lastSale=day;let gross=k*p,fee=publicSale?0:Math.round(gross*tax/100),r=industry[i],cost=b.cost[i]*k,wear=b.wear[i]*k
+x.lastSale=day;let gross=k*p,fee=publicSale?0:levy(gross,basis(b,i,k)),r=industry[i],cost=b.cost[i]*k,wear=b.wear[i]*k
 sold[i]+=k;r.units+=k;r.revenue+=gross;r.tax+=fee;r.input+=cost;r.wear+=wear;r.profit+=gross-fee-cost-wear
 x.today+=gross-fee-cost-wear;x.ledger+=gross-fee-cost-wear
 sale(i,p,k)}
@@ -189,7 +192,7 @@ forecastSales[i]+=(sold[i]-forecastSales[i])*cfg.memory
 let pressure=(orders+forecastSales[i]+1)/(available/cfg.cover+forecastSales[i]+1)
 let target=base[i]*level*Math.pow(pressure,cfg.elasticity)
 let n=i===14?C.rolls*capacity():i===3?C.breadYield*capacity():1,inputs=dot(needMaterials(i,n),prices)/n
-if(inputs)target=inputs*(1+cfg.margin)/(1-tax/100)+target*cfg.premium
+if(inputs)target=inputs*(1+cfg.margin)+target*cfg.premium
 prices[i]+=(target-prices[i])*cfg.smoothing
 sold[i]=demand[i]=0}
 for(let x of people){x.memory=x.memory.map((q,i)=>q+(prices[i]-q)*cfg.memory);x.earn+=(x.today-x.earn)*cfg.memory;x.today=0}
@@ -295,7 +298,7 @@ let i=jobProduct[j]
 if(i<0)return j===11&&current()?CONFIG.buildWage:0
 let q=[0,CONFIG.wheat/CONFIG.growth,CONFIG.potatoes/CONFIG.growth,2*capacity(),CONFIG.logs,1,.25,capacity(),0,0,0,0,2,2,1,2][j]
 let priceList=x.memory,raw=dot(needMaterials(i,q),priceList)
-let unit=(priceList[i]*(1-tax/100)-raw/q)
+let unit=(priceList[i]-raw/q)*(1-tax/100)
 return Math.max(0,unit*Math.min(q,forecastSales[i]+CONFIG.opportunity)/(1+stock(i)/(people.length*CONFIG.cover)))}
 const laborStats={shifts:0,farms:0,changes:0,requests:0,gifts:0,relief:0}
 const laborLog=[]
@@ -617,7 +620,7 @@ let {x,y,i,k,p,left,right}=d
 if(!people.includes(x)||!people.includes(y)||d.done||x.walk||y.walk||dist(x.pos,left)>.01||dist(y.pos,right)>.01||dist(x.pos,y.pos)>39||!k||k%pack(i)||keeper(b)!==y)return false
 let cargo=inTransit?y.load.find(a=>a[0]===i):null
 if((inTransit?cargo?.[1]||0:b.q[i])<k)return false
-if(!transfer(x,y,k*p,(inTransit?'Skup • ':'Umowa • ')+goods[i]+' × '+k,true))return false
+if(!transfer(x,y,k*p,(inTransit?'Skup • ':'Umowa • ')+goods[i]+' × '+k,true,basis(b,i,k)))return false
 if(inTransit){cargo[1]-=k;receipt(d)}else b.q[i]-=k
 dealCost(y,i,k,p,false,b)
 if(inTransit)sold[i]-=k
@@ -638,7 +641,8 @@ let k=pack(i)
 let reference=!!(shop&&supply(shop,i)),retail=reference?price(shop,i):price(null,i)
 let floor=quote(x,y,i,true)
 let p=Math.max(floor,Math.floor(retail*(1-C.contractDiscount)))
-if(p>=retail||x.c<k*p+C.safety||n<Math.ceil(k/2))continue
+let staple=(x.job===3&&(i===2||i===5)||x.job===7&&i===0)&&x.g[i]<k
+if(p>=retail&&(reference||!staple)||x.c<k*p+(staple?0:C.safety)||!staple&&n<Math.ceil(k/2))continue
 let key=x.id+'-'+y.id+'-'+i
 let score=(i===5&&x.job===3&&!x.g[5]?200:i===2?100:i===5&&x.job===20&&!x.g[5]?60:i===12&&!x.g[12]?45:0)+(standing[key]||0)*2+Math.min(10,n)+(retail-p)*k-dist(x.pos,b.door)/180
 options.push({x,y,i,k,p,b,key,retail,reference,score,direct:true,right:b.door,left:[b.door[0]+(b.door[0]>950?-34:34),b.door[1]],f:0})}}
@@ -656,7 +660,7 @@ let h=12+round*1.5/C.contractRounds,u=1.5/C.contractRounds
 yield* parallel('Umowy • odbiór',[h,h+u*.44,1],function*(x){
 let d=pairs.find(d=>x===d.x||x===d.y)
 if(!d)return
-x.reason='Cena umowna '+fmt(d.p)+' zamiast '+fmt(d.retail)+' mon. za sztukę'
+x.reason='Cena umowna '+fmt(d.p)+(d.p<d.retail?' zamiast '+fmt(d.retail):' • brak na targu')+' mon. za sztukę'
 yield go(x,x===d.x?d.left:d.right,x===d.x?'Odbiór • '+goods[d.i]:'Spotkanie z '+d.x.name,'Umowa bez pośrednika')})
 deals=pairs.filter(d=>people.includes(d.x)&&people.includes(d.y)&&dist(d.x.pos,d.y.pos)<39)
 yield* parallel('Sprzedaż bezpośrednia',[h+u*.44,h+u*.65,.35],function*(x){
@@ -686,13 +690,13 @@ function book(x){
 if(x.shop)return x.shop;return x.shop={bought:0,sold:0,spent:0,revenue:0,profit:0,fees:0,history:[],rows:goods.map(()=>({need:0,last:-1,moving:0,today:0,sold:0}))}}
 function shelf(x,i,cost=x.cost[i]){
 let row=book(x).rows[i],age=row.last<0?0:day-row.last
-let floor=Math.ceil(cost/(1-tax/100))
+let floor=Math.ceil(cost+1)
 let normal=Math.ceil(cost*C.markup)
 return Math.max(floor,Math.min(normal,Math.round(prices[i]*(1+C.shopTolerance)))-Math.floor(Math.max(0,age-C.saleDays)*cost*C.markdown))}
 function quote(x,y,i,bulk=false){
 let p=price(y,i)
 if(!bulk)return p
-let b=source(y,i)||y;let floor=Math.ceil((b.cost[i]+b.wear[i]+1)/(1-tax/100))
+let b=source(y,i)||y;let floor=Math.ceil(basis(b,i,1)+1)
 return Math.max(floor,Math.round(p*C.wholesale))}
 function offers(x,i,bulk=false){
 return people.filter(y=>y!==x&&supply(y,i)&&(bulk?y.job!==16:y.job===16||!people.some(p=>p.job===16))&&quote(x,y,i,bulk)<=x.c)
@@ -711,7 +715,7 @@ if(n<1)continue
 let y=offers(x,i,true)[0]
 if(!y)continue
 let p=quote(x,y,i,true),retail=shelf(x,i,p)
-if(retail*n-Math.round(retail*n*tax/100)<p*n&&!row.need)continue
+if(retail*n-levy(retail*n,p*n)<p*n&&!row.need)continue
 list.push({x,i,n,bulk:true,why:'Skup • '+goods[i]+' · zamówienia '+row.need,priority:([6,7].includes(i)?20:0)+(row.need?10:0)+Math.min(row.need,n)+(food.includes(i)?2:0)+row.moving})}
 // Replace unavailable preferred dishes with actual food, keeping kitchen inputs separate.
 let meals=requests.filter(r=>r.forId).length
@@ -729,14 +733,14 @@ return list.sort((a,b)=>b.priority-a.priority).slice(0,C.shopRounds)}
 function receipt(d){
 let {x,y,k,i,p,bulk,royal}=d
 if(!bulk&&y.job!==16)return
-let merchant=bulk?x:y,b=book(merchant),row=b.rows[i],value=k*p,fee=royal?0:Math.round(value*tax/100)
+let merchant=bulk?x:y,b=book(merchant),row=b.rows[i],value=k*p,fee=royal?0:levy(value,basis(y,i,k))
 if(bulk){b.spent+=value;b.bought+=k;row.last=day}
 else{b.revenue+=value;b.fees+=fee;b.sold+=k;b.profit+=value-fee-k*(y.cost[i]+y.wear[i]);row.today+=k;row.sold+=k}
 b.history.unshift([day+1,bulk,royal?'Skarbiec':(bulk?y:x).name,i,k,value])
 b.history.length=Math.min(24,b.history.length)}
 function shopPanel(x){
 let b=book(x)
-return '<h3>'+x.name+' · '+fmt(x.c)+' mon. w kasie</h3><div class="steps"><div>Skup · '+b.bought+' szt.<br><b>'+fmt(b.spent)+'</b></div><div>Sprzedaż · '+b.sold+' szt.<br><b>'+fmt(b.revenue)+'</b></div><div>Zysk po podatku<br><b>'+fmt(Math.round(b.profit))+'</b></div></div><p>Podatek od sprzedaży · '+fmt(b.fees)+' mon. Zysk uwzględnia koszt sprzedanych sztuk. Niesprzedany towar pozostaje na stanie.</p><table style="width:100%;font-size:12px;min-width:0"><tr><th>Towar</th><th>Popyt</th><th>Stan</th><th>Cena</th><th>Sprzedano</th></tr>'+b.rows.map((r,i)=>r.need||x.g[i]||r.sold?'<tr><td>'+badge(i)+goods[i]+'</td><td>'+r.need+'</td><td>'+supply(x,i)+'</td><td>'+(supply(x,i)?fmt(price(x,i)):'—')+'</td><td>'+r.sold+'</td></tr>':'').join('')+'</table><p>Popyt według ostatnich zamówień i preferowanych posiłków. Po '+C.saleDays+' dniach od dostawy kupiec obniża cenę do granicy opłacalności.</p><h3>Ostatnie wymiany</h3>'+b.history.slice(0,10).map(([d,buy,name,i,k,v])=>'<p>'+d+' · '+(buy?'Skup od ':'Sprzedaż dla ')+name+' · '+badge(i)+goods[i]+' × '+k+' · '+fmt(v)+'</p>').join('')}
+return '<h3>'+x.name+' · '+fmt(x.c)+' mon. w kasie</h3><div class="steps"><div>Skup · '+b.bought+' szt.<br><b>'+fmt(b.spent)+'</b></div><div>Sprzedaż · '+b.sold+' szt.<br><b>'+fmt(b.revenue)+'</b></div><div>Zysk po podatku<br><b>'+fmt(Math.round(b.profit))+'</b></div></div><p>Podatek od marży · '+fmt(b.fees)+' mon. Zysk uwzględnia koszt sprzedanych sztuk. Niesprzedany towar pozostaje na stanie.</p><table style="width:100%;font-size:12px;min-width:0"><tr><th>Towar</th><th>Popyt</th><th>Stan</th><th>Cena</th><th>Sprzedano</th></tr>'+b.rows.map((r,i)=>r.need||x.g[i]||r.sold?'<tr><td>'+badge(i)+goods[i]+'</td><td>'+r.need+'</td><td>'+supply(x,i)+'</td><td>'+(supply(x,i)?fmt(price(x,i)):'—')+'</td><td>'+r.sold+'</td></tr>':'').join('')+'</table><p>Popyt według ostatnich zamówień i preferowanych posiłków. Po '+C.saleDays+' dniach od dostawy kupiec obniża cenę do granicy opłacalności.</p><h3>Ostatnie wymiany</h3>'+b.history.slice(0,10).map(([d,buy,name,i,k,v])=>'<p>'+d+' · '+(buy?'Skup od ':'Sprzedaż dla ')+name+' · '+badge(i)+goods[i]+' × '+k+' · '+fmt(v)+'</p>').join('')}
 function orders(){
 let requests=foodPlan()
 function order(x,i,n,why){if(n>0)requests.push({x,i,n,why})}
@@ -763,7 +767,7 @@ function settle(d){
 let {x,y,i,k,p,left,right}=d
 if(!people.includes(x)||!people.includes(y)||d.done||x.walk||y.walk||dist(x.pos,left)>.01||dist(y.pos,right)>.01||dist(x.pos,y.pos)>39||supply(y,i)<k||(d.royal?bank:x.c)<k*p)return false
 if(d.royal){if(x.job!==0||!transfer(null,y,k*p,"Spichlerz • "+goods[i]+" × "+k))return false;receipt(d);dealCost(y,i,k,p,true);y.g[i]-=k;royal[i]+=k;notice="Do spichlerza • "+goods[i]+" × "+k;return true}
-if(!transfer(x,y,k*p,goods[i]+' × '+k,true))return false
+if(!transfer(x,y,k*p,goods[i]+' × '+k,true,basis(y,i,k)))return false
 receipt(d);dealCost(y,i,k,p,false);if(d.bulk)sold[i]-=k;x.cost[i]=(x.cost[i]*x.g[i]+p*k)/(x.g[i]+k);x.wear[i]*=x.g[i]/(x.g[i]+k);x.g[i]+=k;y.g[i]-=k;if(d.forId&&by(d.forId)){x.reserve[i]++;by(d.forId).portion=[x.id,i]}notice=x.name+' ← '+goods[i]+' × '+k+' od '+y.name+' · '+fmt(k*p)+' mon.'
 return true}
 // Each resident owns a route and a local clock. Advance to the next completed action.
@@ -931,7 +935,7 @@ choices.sort((a,b)=>x.c>C.safety&&((b===fav)-(a===fav))||price(shop,a)-price(sho
 if(!choices.length){demand[fav]++;continue}
 i=choices[0]}
 let buyer=bulk?shop:x,seller=bulk?x:shop,p=quote(buyer,seller,i,bulk)
-let budget=r.royal?bank:buyer.c-(bulk?C.shopReserve:0)
+let budget=r.royal?bank:buyer.c-(bulk&&!food.includes(i)?C.shopReserve:0)
 let k=Math.min(r.n,bulk?r.n:supply(shop,i),Math.floor(budget/p))
 if(bulk)k-=k%pack(i)
 if(k<=0){if(!bulk)demand[i]+=r.n;continue}
@@ -1115,10 +1119,10 @@ function showDepot(key){
 let b=depots[key],x=keeper(b)
 showInfo(storeName(b),depotInfo(b)+(x?'<p>'+realAction(x)+'</p><button onclick="inspect('+x.id+')">Zobacz pracownika ↗</button>':'')+dealRows(contracts.filter(a=>a.key===key||a.recipient===key).slice(0,5)))}
 function dealRows(rows){
-return '<h3>Umowy bez pośrednika</h3>'+(rows.map(a=>'<div class="record">'+badge(a.i)+'<span><b>'+a.seller+' → '+a.buyer+'</b><small>Dzień '+a.day+' · '+a.time+' · '+goods[a.i]+' × '+a.k+'</small><small>'+fmt(a.p)+' / szt. · '+(a.reference?'kram':'rynek')+' '+fmt(a.retail)+'</small></span><b>'+fmt(a.p*a.k)+' mon.<small>Oszczędność '+fmt(a.k*(a.retail-a.p))+'</small></b></div>').join('')||'<p>Nie zawarto jeszcze umowy.</p>')}
+return '<h3>Umowy bez pośrednika</h3>'+(rows.map(a=>'<div class="record">'+badge(a.i)+'<span><b>'+a.seller+' → '+a.buyer+'</b><small>Dzień '+a.day+' · '+a.time+' · '+goods[a.i]+' × '+a.k+'</small><small>'+fmt(a.p)+' / szt. · '+(a.reference?'kram':'rynek')+' '+fmt(a.retail)+'</small></span><b>'+fmt(a.p*a.k)+' mon.<small>'+(a.p>a.retail?'Dopłata ':'Oszczędność ')+fmt(a.k*Math.abs(a.retail-a.p))+'</small></b></div>').join('')||'<p>Nie zawarto jeszcze umowy.</p>')}
 function showContracts(){
 let list=contracts.slice(0,60)
-showInfo('Handel między zakładami','<p>Odbiorca idzie do producenta po pełną partię. Obaj muszą dotrzeć do magazynu. Cena jest niższa od oferty kramu, a gdy na straganie brakuje towaru, od ceny rynkowej. Obowiązuje podatek królewski. Kupiec nie pobiera marży.</p><div class="cards">'+tile('market','Transakcje dzisiaj',list.filter(d=>d.day===day+(stage?1:0)).length,'Ostatnie 60 umów')+tile('gold','Oszczędności odbiorców',fmt(sum(list,d=>(d.retail-d.p)*d.k))+' mon.','Dla widocznych umów')+'</div>'+dealRows(list))}
+showInfo('Handel między zakładami','<p>Odbiorca idzie do producenta po pełną partię. Obaj muszą dotrzeć do magazynu. Odbiorca szuka rabatu. Gdy kram jest pusty, młyn i piekarnia mogą zamówić brakujący surowiec również bez rabatu. Obowiązuje podatek królewski. Kupiec nie pobiera marży.</p><div class="cards">'+tile('market','Transakcje dzisiaj',list.filter(d=>d.day===day+(stage?1:0)).length,'Ostatnie 60 umów')+tile('gold','Oszczędności odbiorców',fmt(sum(list,d=>Math.max(0,d.retail-d.p)*d.k))+' mon.','Dla widocznych umów')+'</div>'+dealRows(list))}
 
 function pulse(){
 let active=people.filter(x=>x.working).length,travel=people.filter(x=>x.walk&&!x.working).length,waiting=queue.length
@@ -1633,10 +1637,14 @@ let end=points[points.length-1]
 return '<div class="headline"><small>'+name+'</small><strong>'+last+'</strong></div><svg class="'+(large?'chart':'spark')+'" viewBox="0 0 '+w+' '+h+'">'+many(3,i=>path('M0 '+(6+i*(h-12)/2)+'h'+w,'#ded1b6',1))+'<polyline fill="none" stroke="'+color+'" stroke-linejoin="round" stroke-width="2.6" points="'+points.map(p=>p.join(',')).join(' ')+'"/>'+oval(...end,4,4,color)+'</svg><small>Dni '+data[0][0]+'–'+data[data.length-1][0]+' · zakres '+lo+'–'+hi+'</small>'}
 function showInfo(title,content){
 playing=false;render();$('person').innerHTML='<h2>'+title+'</h2>'+content;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
+function foodFlow(){
+let shop=people.find(p=>p.job===16),ovens=people.filter(p=>p.job===3)
+let meals=shop?sum(food,i=>supply(shop,i)):0
+return '<h3>Od młyna do stołu</h3><div class="cards">'+tile(2,'Mąka w składach',fullQty(2),'U piekarzy · '+sum(ovens,p=>p.g[2]))+tile(3,'Pieczywo w składach',fullQty(3)+fullQty(14),'Piekarze · '+ovens.length)+tile(1,'Porcje na targu',meals,shop?'Kasa · '+fmt(shop.c)+' mon.':'Brak kupca')+tile(4,'Opuszczone kolacje',people.filter(x=>x.hunger>0).length,'Osoby bez ostatniej kolacji')+'</div>'+ovens.map(p=>'<button class="record" onclick="inspect('+p.id+')">'+face(p)+'<span>'+p.name+' · '+realAction(p)+'<small>Mąka × '+p.g[2]+' · Opał × '+p.g[5]+'</small></span></button>').join('')}
 function graphInfo(k){
 let i=selected,r=industry[i]
 let text=k==='pop'?'Narodziny '+(serial-C.startPop)+' · zgony '+dead.length+' · z głodu '+metrics.starved:k==='food'?'Prywatne '+sum(food,stock)+' · królewskie '+reserveTotal()+' · potrzeba '+people.length+' dziennie. Bez surowców i towarów w drodze.':'Cena zmienia się stopniowo wraz z popytem, podażą i kosztem surowców. Sprzedano '+r.units+' szt. za '+fmt(r.revenue)+' mon. Koszt materiałów '+fmt(Math.round(r.input))+', zużycie narzędzi '+fmt(Math.round(r.wear))+', podatki '+fmt(r.tax)+'. Wynik na sprzedaży '+fmt(Math.round(r.profit))+' mon.'
-showInfo('Historia osady',graph(k,true)+'<p>'+text+'</p>'+table('Dzień|Wartość',series(k).slice().reverse()))}
+showInfo('Historia osady',graph(k,true)+'<p>'+text+'</p>'+(k==='food'?foodFlow():'')+table('Dzień|Wartość',series(k).slice().reverse()))}
 function overview(){
 let l=current()
 return '<div class="chains"><h2>Budowy i miejsca pracy</h2><p>'+people.length+' mieszkańców · '+seats()+' miejsc w domach · '+lots.filter(vacancy).length+' wolnych stanowisk</p>'+(l?'<strong>'+l.name+' · '+l.reason+'</strong>'+meter(l.used*100/l.cost):'Obecnie nie ma rozpoczętej budowy.')+'</div><div class="ledger">'+lots.map(p=>'<button class="'+(p.complete?'':'active')+'" onclick="lotInfo('+p.id+')"><em>'+estateName(p)+'</em><strong>'+p.name+' #'+(p.id+1)+'</strong><span>'+lotState(p)+'</span>'+meter(p.complete?p.hp:p.used*100/p.cost)+'<small>'+(p.complete?'Stan '+p.hp+'% · produkcja '+p.output:p.reason)+'</small></button>').join('')+'</div><details><summary>Koszt budynków i zasady inwestowania</summary>'+development()+'</details>'}
