@@ -1,16 +1,16 @@
 <!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brzeziny • Kronika osady</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#213d36;font:14px system-ui;font-variant-numeric:tabular-nums}main{max-width:1260px;margin:auto;padding:20px}header,.bar,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}h1,h2{font: bold 32px Georgia;margin:0 auto 0 0}h2{font-size:21px}small,label{color:#64736c;font-size:12px}button,select,input{font:inherit;color:inherit;border:1px solid #d5d9cd;border-radius:7px;padding:9px;background:#fffdf6;cursor:pointer}button:hover,tr:hover{background:#e8efdf}.on,#run{background:#205744;color:white}#run{min-width:106px}#scene{position:relative;margin:16px 0;border-radius:15px;overflow:hidden;background:#abd4d2}svg{display:block;width:100%;height:174px}#date{position:absolute;top:15px;left:16px;background:#183c34ed;padding:12px 17px;color:white;border-radius:9px;font:20px Georgia}#date small{color:#fae3aa}#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}article,section,details{background:#fffef9;border:1px solid #e1dfd3;border-radius:11px;padding:15px}article b{display:block;font: bold 26px Georgia;margin:6px 0}article:nth-child(4){background:#f9edc9}nav{margin:18px 0 10px}nav button{font-weight:600}section{overflow:auto;padding:0}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:10px 14px;border-bottom:1px solid #ebe8de}th{font-size:12px;background:#e7ebdf}td:nth-child(1){font-weight:600}td.cash{color:#88570c;font-weight:bold}tr[data-id],summary{cursor:pointer}p,footer{line-height:1.55}footer{margin:12px 0}details{margin-top:12px}dialog{border:none;border-radius:15px;width:min(560px,96vw);color:inherit;padding:24px}dialog::backdrop{background:#102e2977}#info{margin-right:auto}.bad{color:#ab3022}input{width:75px} @media(max-width:750px){main{padding:10px}#stats{grid-template-columns:repeat(2,1fr)}article:last-child{grid-column:span 2}h1{width:100%}svg{width:900px;margin-left:-260px}td,th{padding:9px}article{padding:10px}}
-.mapbar{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:12px;background:#1f463a;color:#fff4d8;padding:10px 16px;border-radius:12px 12px 0 0}.mapbar small{color:#e5e9d8;margin-left:auto}#scene{margin:0 0 12px;border-radius:0 0 12px 12px;overflow:auto}#scene svg{height:auto;width:100%;margin:0;min-width:870px}#date{position:static;background:none;padding:0;font:600 15px system-ui}#date br{display:none}#date small{margin-left:12px}.walker{cursor:pointer}.walker:hover .body{filter:drop-shadow(0 0 4px white)}.quiet .walker:not(:hover) text{display:none}article{padding:10px 15px}article b{margin:2px 0;font-size:23px}main{padding-top:12px}</style>
-<main><header><h1>Brzeziny</h1><button id="run" onclick="toggle()">▶ Start</button><button onclick="advance(1)">+ dzień</button><button onclick="advance(120)">+ rok</button><select id="speed" aria-label="Tempo"><option value="0.05">Dzień w 20 s</option><option value="0.1" selected>Dzień w 10 s</option><option value="0.25">Dzień w 4 s</option><option value="1">Dzień w 1 s</option></select><button onclick="document.getElementById('actors').classList.toggle('quiet')">Imiona</button><button onclick="resetGame()">Od nowa</button></header>
+.mapbar{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:12px;background:#1f463a;color:#fff4d8;padding:10px 16px;border-radius:12px 12px 0 0}.mapbar small{color:#e5e9d8;margin-left:auto}#scene{margin:0 0 12px;border-radius:0 0 12px 12px;overflow:auto}#scene svg{height:auto;width:100%;margin:0;min-width:870px}#date{position:static;background:none;padding:0;font:600 15px system-ui}#date br{display:none}#date small{margin-left:12px}.walker{cursor:pointer}.walker:hover .body{filter:drop-shadow(0 0 4px white)}.quiet .walker:not(:hover) text{display:none}article{padding:10px 15px}article b{margin:2px 0;font-size:23px}main{padding-top:12px}#live{padding:9px 14px;background:#224837;color:#fff4d8;border-radius:8px;margin-bottom:10px;font-size:13px;line-height:1.75}#live span{display:inline-block;margin-right:20px}#live b{color:#ffdc81}.gear{pointer-events:none}</style>
+<main><header><h1>Brzeziny</h1><button id="run" onclick="toggle()">▶ Start</button><button onclick="advance(1)">+ dzień</button><button onclick="advance(120)">+ rok</button><select id="speed" aria-label="Tempo"><option value=".5">× 0,5</option><option value="1" selected>× 1</option><option value="3">× 3</option><option value="10">× 10</option></select><button onclick="document.getElementById('actors').classList.toggle('quiet')">Imiona</button><button onclick="resetGame()">Od nowa</button></header>
 <div class="mapbar"><b id="date"></b><span id="time"></span><small>Kliknij postać, aby zobaczyć jej rodzinę i majątek</small></div>
-<div id="scene"><svg viewBox="0 0 1100 550" xmlns="http://www.w3.org/2000/svg"><g id="land"></g><g id="actors"></g></svg></div>
-<div id="stats"></div><nav id="tabs"></nav><section id="panel"></section>
+<div id="scene"><svg viewBox="0 0 1100 550" xmlns="http://www.w3.org/2000/svg"><g id="land"></g><g id="plots"></g><g id="actors"></g><g id="fx" pointer-events="none"></g></svg></div>
+<div id="live"></div><div id="stats"></div><nav id="tabs"></nav><section id="panel"></section>
 <footer><span id="info"></span><button onclick="download()">Pobierz stan JSON</button></footer>
 <details><summary>Tryb Boga · podatki i zdarzenia</summary><p class="bar">Podatek od sprzedaży i płac <input id="rate" type="number" min="0" max="60" value="10" onchange="tax=Math.round(Math.max(0,Math.min(60,+this.value)));this.value=tax;eventLog('Podatek '+tax+'%');render()"> % <button onclick="dry=30;eventLog('Susza na 30 dni');render()">Susza na 30 dni</button><button onclick="dry=0;render()">Zakończ suszę</button></p>Wybierz osobę w tabeli, żeby przekazać jej pieniądze ze skarbca lub zakończyć jej życie.</details>
-<details><summary>Zasady i uproszczenia modelu</summary><p>Rok ma 120 dni. Dwa gospodarstwa zbierają co 6 dni po 27 jednostek pszenicy i 16 ziemniaków, zimą korzystają z zapasów. Susza zmniejsza zbiory o 75%. Młyn miele ziarno na mąkę, piekarnia wypieka dwa chleby z jednej mąki i zużywa drewno. Jedna sztuka jedzenia wystarcza na dzień. Po 3 dniach głodu dorośli mogą szukać dzikich bulw poza zimą i suszą. Po 12 dniach bez posiłku następuje śmierć.</p>
-<p>Najpierw rodzina dzieli się zapasami. Kupujący wybiera najtańszą dostępną ofertę. Cena zależy od zapasów. Podatek od wartości transakcji po zaokrągleniu do grosza trafia do skarbca. Król płaci najuboższym dorosłym za prace publiczne i pomaga głodnym. Narzędzia zwiększają wydajność, meble i narzędzia zużywają się. Zasoby lasu i pastwisk odnawiają się automatycznie.</p>
-<p>Dorośli dobierają się w pary z wykluczeniem wspólnych rodziców i dziadków oraz bezpośrednich przodków. Ciąża trwa 90 dni. Spadek otrzymują żyjące dzieci, potem partner lub rodzic. Bez spadkobiercy gotówka trafia do skarbca, rzeczy do najuboższego. Dorosły zastępuje brakującego specjalistę. Postacie idą do pracy, uczestnicy wymiany odwiedzają targ i wszyscy wracają do domów. Produkcja, handel i demografia są rozliczane razem po fazie pracy. Budynki są wspólne. Przyciski + dzień i + rok pomijają animacje. Gra działa w pamięci otwartej karty. JSON to raport, bez funkcji wczytywania.</p></details></main>
+<details><summary>Zasady i uproszczenia modelu</summary><p>Rok ma 120 dni. Dwa gospodarstwa zbierają co 6 dni 54 jednostki pszenicy i 32 ziemniaki, zimą korzystają z zapasów. Susza zmniejsza zbiory o 75%. Młyn miele ziarno na mąkę, piekarnia wypieka dwa chleby z jednej mąki i zużywa drewno. Jedna sztuka jedzenia wystarcza na dzień. Po 3 dniach głodu dorośli mogą szukać dzikich bulw poza zimą i suszą. Po 12 dniach bez posiłku następuje śmierć.</p>
+<p>Najpierw rodzina dzieli się zapasami. Kupujący wybiera najtańszą dostępną ofertę. Cena zależy od zapasów. Podatek od wartości transakcji po zaokrągleniu do grosza trafia do skarbca. Skarbiec płaci robotnikom za prace publiczne i pomaga głodnym. Narzędzia zwiększają wydajność, meble i narzędzia zużywają się. Zasoby lasu i pastwisk odnawiają się automatycznie.</p>
+<p>Dorośli dobierają się w pary z wykluczeniem wspólnych rodziców i dziadków oraz bezpośrednich przodków. Ciąża trwa 90 dni. Spadek otrzymują żyjące dzieci, potem partner lub rodzic. Bez spadkobiercy gotówka trafia do skarbca, rzeczy do najuboższego. Dorosły zastępuje brakującego specjalistę. Postacie idą do pracy, uczestnicy wymiany odwiedzają targ i wszyscy wracają do domów. Wspólny skład przy targu ma oddzielne zapasy dla każdej osoby. Materiały trzeba pobrać i przynieść, a produkt odłożyć przed sprzedażą. Na targu zmienia się właściciel zapasów po spotkaniu. Płace publiczne i zapomogi wypłaca skarbiec automatycznie. Decyzje opierają się na regułach. Budynki są wspólne. Przyciski + dzień i + rok pomijają animacje. Gra działa w pamięci otwartej karty. JSON to raport, bez funkcji wczytywania.</p></details></main>
 <dialog id="modal"><button style="float:right" onclick="modal.close()">Zamknij</button><div id="person"></div></dialog>
 <script>
 const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],fmt=n=>(n/100).toFixed(2).replace('.',','),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0)
@@ -19,7 +19,7 @@ let people=[],dead=[],bank=15000,day=0,tax=10,dry=0,logs=[],events=[],tab=0,play
 function add(name,f,age,job,cash,parents=[]){
 let x={id:++serial,name,f,age:age*120,job,c:cash,g:goods.map(()=>0),parents,mate:0,due:0,hunger:0,limit:(60+rand(31))*120+rand(120),action:'Odpoczynek'}
 people.push(x);return x}
-names.forEach((n,i)=>{let x=add(n,i%2,[32,25,28,22,30,24,26,21,23,20][i],i,[40,35,40,35,40,35,40,35,25,25][i]*100);x.g[3]=3;if(i==1||i==2){x.g[0]=24;x.g[1]=15}if(i==4)x.g[5]=12})
+names.forEach((n,i)=>{let x=add(n,i%2,[32,25,28,22,30,24,26,21,23,20][i],i,[40,35,40,35,40,35,40,35,25,25][i]*100);x.g[3]=3;if(i==1||i==2){x.g[0]=24;x.g[1]=15}if(i==7)x.g[0]=5})
 const by=id=>people.find(x=>x.id===id),label=x=>x?x.name+' #'+x.id:'Skarbiec',adult=x=>x.age>=2160,stock=i=>sum(people,x=>x.g[i]),cash=()=>sum(people,x=>x.c)
 function eventLog(t){events.unshift([day,t]);if(events.length>300)events.pop()}
 function transfer(a,b,n,why,taxable=false){
@@ -30,25 +30,8 @@ if(b)b.c+=n-fee;else bank+=n
 bank+=fee;taxes+=fee;if(taxable)volume+=n
 logs.unshift([day,label(a),label(b),why,n,fee]);if(logs.length>500)logs.pop();return true}
 function price(x,i){return Math.max(1,Math.round(base[i]*Math.max(.35,1.3-x.g[i]/(i>=6?6:42))))}
-function buy(x,i,n){
-let offers=people.filter(y=>y!==x&&y.g[i]>(i>=6?1:0)).sort((a,b)=>price(a,i)-price(b,i))
-for(let y of offers){let p=price(y,i),k=Math.min(n,y.g[i]-(i>=6?1:0),Math.floor(x.c/p))
-if(k&&transfer(x,y,k*p,goods[i]+' × '+k,true)){x.traded=y.traded=true;x.g[i]+=k;y.g[i]-=k;n-=k;if(!n)break}}}
-function work(x){
-let g=x.g,j=x.job,bonus=g[6]?1:0;x.action='Odpoczynek'
-if(j==1||j==2){x.action=season()==3?'Przegląd zapasów':'Praca na polu'
-if(day%6==0&&season()!=3){let factor=(dry?.25:1)*(1+bonus*.25);g[0]+=Math.floor(27*factor);g[1]+=Math.floor(16*factor);x.action='Zbiory'}}
-if(j==4&&g[5]<45){g[5]+=4+bonus;x.action='Wyrąb drzew'}
-if(j==5&&g[4]<14){g[4]+=2;x.action='Dojenie'}
-if(j==7&&g[2]<24){if(g[0]<5)buy(x,0,8);let k=Math.min(g[0],5+bonus);g[0]-=k;g[2]+=k;x.action=k?'Mielenie ziarna':'Brak pszenicy'}
-if(j==3&&g[3]<20){if(g[2]<5)buy(x,2,6);if(!g[5])buy(x,5,4);let k=Math.min(g[2],5+bonus);if(k&&g[5]){g[2]-=k;g[5]--;g[3]+=2*k;x.action='Wypiek chleba'}else x.action='Brak składników'}
-if(j==6&&(g[6]<4||g[7]<4)){let i=g[6]<4?6:7,k=i==6?4:8;if(g[5]<k)buy(x,5,k-g[5]);if(g[5]>=k){g[5]-=k;g[i]++;x.action=goods[i]}}
-if(j==0)x.action='Zarządzanie osadą'
-if(j==10)x.action='Nauka'
-if(g[6]&&!rand(100))g[6]--;if(g[7]&&!rand(1600))g[7]--
-if(adult(x)&&j!=6&&day%10==x.id%10){if(!g[6]&&x.c>700)buy(x,6,1);if(!g[7]&&x.c>1500)buy(x,7,1)}
-}
 function die(x,reason){
+if(x.load?.length){eventLog(label(x)+' • utrata ładunku: '+loadText(x));x.load=[]}
 people.splice(people.indexOf(x),1);let mate=by(x.mate);if(mate)mate.mate=0
 let heirs=people.filter(y=>y.parents.includes(x.id))
 if(!heirs.length)heirs=mate?[mate]:x.parents.map(by).filter(Boolean)
@@ -65,7 +48,7 @@ let kin=z=>[z.id,...z.parents,...z.parents.flatMap(id=>people.concat(dead).find(
 let a=kin(x);if(kin(y).some(i=>a.includes(i)))return false
 function ancestor(z,id){return z.parents.some(i=>i==id||ancestor(people.concat(dead).find(p=>p.id==i),id))}
 return !ancestor(x,y.id)&&!ancestor(y,x.id)}
-function tick(){
+function beginDay(){
 volume=taxes=0
 let adults=people.filter(adult)
 for(let x of adults)if(x.job==10)x.job=8
@@ -80,38 +63,192 @@ if(y){x.mate=y.id;y.mate=x.id;eventLog('Para • '+label(x)+' i '+label(y))}}}
 for(let x of people.slice()){
 if(x.due&&day>=x.due){let f=rand(2),child=add(pick(names.filter((_,i)=>i%2==f)),f,0,10,0,[x.id,x.father]);x.due=0;eventLog('Narodziny • '+label(child)+' • rodzice #'+x.id+' i #'+x.father)}
 if(x.f&&x.mate&&!x.due&&x.age<45*120&&x.c+by(x.mate).c>100&&x.hunger==0&&!rand(780)){x.due=day+90;x.father=x.mate;eventLog(label(x)+' • początek ciąży')}}
-let order=people.slice()
-for(let i=order.length-1;i>0;i--){let j=rand(i+1);[order[i],order[j]]=[order[j],order[i]]}
-order.forEach(work)
-if(season()!=3&&!dry)for(let x of adults)if(x.hunger>=3&&rand(2)){x.g[1]++;x.action='Zbieranie dzikich bulw'}
-for(let x of adults.filter(x=>x.job==8||x.job==9)){
-let boss=(phase?by(x.employer):null)||employer()
-if(boss&&transfer(boss,x,45,'Pomoc w warsztacie lub gospodarstwie',true)){x.action='Pomoc • '+boss.name;if(boss.job==3&&boss.g[2]&&boss.g[5]){boss.g[2]--;boss.g[5]--;boss.g[3]+=2}
-else if(boss.job==7&&boss.g[0]){boss.g[0]--;boss.g[2]++}
-else if(boss.job==5)boss.g[4]++
-else if(boss.job==4||boss.job==6)boss.g[5]++
-else if(season()!=3&&!dry&&boss.job<=2)boss.g[1]++}}
-for(let x of adults.sort((a,b)=>a.c-b.c).slice(0,3))if(bank>100&&x.c<3500&&transfer(null,x,Math.min(60,Math.ceil(bank/90)),'Prace publiczne',true))x.action+=' · drogi'
-for(let x of order){
-let family=[x,by(x.mate),...x.parents.map(by)].filter(Boolean)
-let src=family.find(y=>food.some(i=>y.g[i]))
-if(!src){
-let payer=family.sort((a,b)=>b.c-a.c)[0]
-if(payer.c<45)transfer(null,payer,Math.min(45,bank),'Zapomoga')
-let choices=food.slice().sort((a,b)=>base[a]-base[b]);if(rand(3)&&payer.c>150)choices.reverse()
-for(let i of choices){buy(payer,i,1);if(payer.g[i]){src=payer;break}}}
-if(src){src.g[food.find(i=>src.g[i])]--;x.hunger=0}else x.hunger++
+}
+const fields=[0,5,5],forest=Array(8).fill(0),treePos=i=>[86+i%4*39,78+Math.floor(i/4)*34]
+let stage,flow,clock=0,stamp=0,roster='',refresh=0,notice='',deals=[],spin=0
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
+const loadText=x=>x.load.map(([i,n])=>goods[i]+' × '+n).join(', ')||'—'
+const door=x=>[home(x)[0]+(x.id%2?24:-24),493]
+const yard=x=>[422+people.indexOf(x)%6*51,322+Math.min(70,Math.floor(people.indexOf(x)/6)*42)]
+function init(x){if(!x.pos){x.pos=door(x);x.load=[];x.reason='Początek dnia'}}
+function wait(title,duration){return {title,duration,t:0,routes:[]}}
+function trip(title,group,destination){
+let s=wait(title,.15)
+for(let x of group){
+let dest=destination(x),[u,v]=x.pos,[a,b]=dest
+let row=y=>y<205?153:y<455?322:493
+let r=row(v),q=row(b),col=z=>xs.reduce((a,b)=>Math.abs(a-z)<Math.abs(b-z)?a:b)
+let points=[x.pos,[u,r]]
+if(r!==q){let lane=r===322?col(a):col(u);points.push([lane,r],[lane,q])}
+points.push([a,q],dest)
+if(r===q&&Math.abs(u-a)<175&&Math.abs(v-b)<70)points=[x.pos,dest]
+let length=0,segments=[]
+for(let i=1;i<points.length;i++){let p=points[i-1],z=points[i],d=dist(p,z);if(d)segments.push({p,z,d,begin:length});length+=d}
+s.routes.push({x,segments,length,dest});s.duration=Math.max(s.duration,length/205)
+x.action=title}
+return s}
+function move(s){
+for(let {x,segments,length,dest,speed} of s.routes){
+let d=s.t*(speed||205),part=segments.find(k=>k.begin+k.d>d)
+x.walk=!!part&&s.t<s.duration
+if(!x.walk){x.pos=dest;if(!x.working)x.action='Na miejscu';continue}
+let f=(d-part.begin)/part.d
+x.pos=part.p.map((v,i)=>v+(part.z[i]-v)*f)
+}}
+function plan(x){
+let j=x.job,g=x.g,b=g[6]?1:0
+let task={at:sites[j],input:[],out:[],verb:'Przegląd zapasów',kind:'list'}
+function job(kind,verb,why,out=[],input=[]){Object.assign(task,{kind,verb,out,input});x.reason=why}
+x.reason='Zapasy wystarczają na dziś'
+if(j===4){
+let i=forest.findIndex(t=>t<=day)
+if(i>=0&&g[5]<45){task.tree=i;let [u,v]=treePos(i);task.at=[u-19,v+9];job('axe','Ścinanie drzewa','Drewno dla piekarni i warsztatu',[[5,4+b]])}
+else if(i<0)x.reason='Las musi odrosnąć'}
+if(j===1||j===2){
+let harvest=fields[j]===5
+if(season()!=3&&g[j-1]<(j===1?150:120)){
+task.at=[sites[j][0]-56,93]
+job('hoe',harvest?'Zbiory':fields[j]?'Pielęgnacja grządek':'Siew',harvest?'Plon dojrzał':'Przygotowanie kolejnego plonu',harvest?[[j-1,Math.floor((j==1?54:32)*(dry?.25:1)*(1+b*.25))]]:[])}
+else x.reason=season()===3?'Zimą pole odpoczywa':'Magazyn pełny • wstrzymuję uprawę'}
+if(j===5&&g[4]<14){task.at=[948,112];job('milk','Dojenie','Uzupełniam zapas mleka',[[4,2]])}
+if(j===7&&g[2]<24){let n=Math.min(g[0],5+b);if(n)job('mill','Mielenie','Potrzebna mąka',[[2,n]],[[0,n]]);else x.reason='Brak pszenicy • zakupy na targu'}
+if(j===3&&g[3]<20){let n=Math.min(g[2],5+b);if(n&&g[5])job('bake','Wypiek chleba','Uzupełniam zapas pieczywa',[[3,n*2]],[[2,n],[5,1]]);else x.reason='Brak mąki lub opału • zakupy na targu'}
+if(j===6&&(g[6]<4||g[7]<4)){let i=g[6]<4?6:7,n=i==6?4:8
+if(g[5]>=n)job('hammer','Produkcja • '+goods[i],'Zapas wyrobów jest niski',[[i,1]],[[5,n]])
+else x.reason='Potrzebuję drewna z targu'}
+if(j===0)job('list','Kontrola skarbca','Finansuję prace publiczne')
+if(j===10)job('list','Nauka','Poznaję zawód')
+if(j===8||j===9){task.at=[x.job===8?722:783,322];job('hammer','Naprawa drogi','Zarabiam na utrzymanie')}
+if(adult(x)&&x.hunger>=3&&season()!=3&&!dry&&!task.out.length){task.at=[187,145];job('hoe','Zbieranie bulw','Głód ma pierwszeństwo',[[1,1]])}
+return task}
+function supply(y,i){
+let reserve=i>=6||food.includes(i)?1:0
+if((i===5&&[3,6].includes(y.job))||(i===2&&y.job===3)||(i===0&&y.job===7))reserve=12
+return Math.max(0,y.g[i]-reserve)}
+function offers(x,i){return people.filter(y=>y!==x&&supply(y,i)&&price(y,i)<=x.c).sort((a,b)=>price(a,i)-price(b,i)||dist(x.pos,a.pos)-dist(x.pos,b.pos))}
+function orders(){
+let requests=[]
+function order(x,i,n,why){if(n>0)requests.push({x,i,n,why})}
+for(let x of people.slice().sort((a,b)=>b.hunger-a.hunger)){
+let g=x.g
+if(!food.some(i=>g[i])){
+let choices=food.filter(i=>offers(x,i).length).sort((a,b)=>price(offers(x,a)[0],a)-price(offers(x,b)[0],b))
+if(choices.length)order(x,choices[0],1,'Potrzebuję posiłku')
+}}
+for(let x of people){
+let g=x.g
+if(x.job===3){order(x,2,7-g[2],'Mąka na chleb');if(g[5]<2)order(x,5,4-g[5],'Opał do pieca')}
+if(x.job===7)order(x,0,9-g[0],'Ziarno do młyna')
+if(x.job===6&&g[5]<8)order(x,5,10-g[5],'Materiał do warsztatu')
+if(adult(x)&&day%5===x.id%5&&x.job!==6){
+if(x.c>700&&!g[6])order(x,6,1,'Lepsze narzędzia')
+else if(x.c>1500&&!g[7])order(x,7,1,'Wyposażenie domu')}}
+return requests}
+function settle(d){
+let {x,y,i,k,p,left,right}=d
+if(!people.includes(x)||!people.includes(y)||d.done||x.walk||y.walk||dist(x.pos,left)>.01||dist(y.pos,right)>.01||dist(x.pos,y.pos)>39||supply(y,i)<k||x.c<k*p)return false
+if(!transfer(x,y,k*p,goods[i]+' × '+k,true))return false
+x.g[i]+=k;y.g[i]-=k;notice=x.name+' ← '+goods[i]+' × '+k+' od '+y.name+' · '+fmt(k*p)+' mon.'
+return true}
+function* trade(){
+let list=orders()
+while(list.length){
+let busy=new Set(),pending=[]
+deals=[]
+for(let r of list){
+let {x,i,n,why}=r
+if(!people.includes(x))continue
+if(why==='Potrzebuję posiłku'){
+let available=food.map(k=>[k,offers(x,k)[0]]).filter(a=>a[1])
+available.sort(([a,y],[b,z])=>price(y,a)-price(z,b))
+if(!available.length)continue
+i=available[0][0]}
+let all=offers(x,i)
+if(!all.length)continue
+let y=all[0]
+if(busy.has(x)||busy.has(y)||deals.length>=3){pending.push(r);continue}
+let p=price(y,i),k=Math.min(n,supply(y,i),Math.floor(x.c/p))
+if(!k)continue
+let u=430+120*deals.length
+deals.push({x,y,i,k,p,left:[u-19,322],right:[u+19,322]})
+busy.add(x);busy.add(y);x.reason=why;y.reason='Sprzedaję • '+goods[i]
+if(n>k)pending.push({...r,n:n-k})}
+if(!deals.length)break
+list=pending
+let rest=people.filter(x=>!busy.has(x))
+yield trip('Spotkanie na targu',people,x=>{
+let d=deals.find(t=>t.x===x||t.y===x)
+if(d)return d.x===x?d.left:d.right
+let i=rest.indexOf(x);return [380+i%8*48,363+Math.floor(i/8)*37]})
+deals=deals.filter(d=>people.includes(d.x)&&people.includes(d.y));for(let d of deals){d.x.action='Kupuję • '+goods[d.i];d.y.action='Sprzedaję • '+goods[d.i]}
+yield wait('Wymiana towaru i monet',1.25)
+for(let d of deals)d.done=settle(d)
+yield wait('Rozliczenie',.55)
+deals=[]}}
+function* cycle(){
+volume=taxes=0;notice='';beginDay()
+for(let x of people){init(x);x.task=plan(x)}
+let pickup=people.filter(x=>x.task.input.length)
+if(pickup.length){
+yield trip('Po surowce do składu',pickup,yard)
+for(let x of pickup)if(people.includes(x)){x.action='Załadunek';x.task.source=x.pos.slice()}
+yield wait('Załadunek surowców',.55)
+for(let x of pickup)if(people.includes(x)&&!dist(x.pos,x.task.source)){x.load=x.task.input.map(a=>a.slice());for(let [i,n] of x.load)x.g[i]-=n}}
+yield trip('Droga do pracy',people,x=>x.task.at)
+for(let x of people){x.action=x.task.verb;x.working=true;x.origin=x.pos.slice()}
+let labor=wait('Praca w osadzie',3.3)
+for(let x of people)if([1,2].includes(x.job)&&x.task.kind==='hoe'&&x.task.verb!=='Zbieranie bulw'){
+x.task.end=[x.pos[0]+112,x.pos[1]];labor.routes.push({x,dest:x.task.end,segments:[{p:x.pos,z:x.task.end,d:112,begin:0}],speed:112/3.3})}
+yield labor
+for(let x of people){
+let t=x.task;x.working=false
+if(dist(x.pos,t.end||t.at)>.01||t.input.some(([i,n])=>!x.load.some(([j,m])=>i===j&&n===m)))continue
+if(t.kind==='axe'){forest[t.tree]=day+6;eventLog(x.name+' • ścięte drzewo, drewno w drodze do składu')}
+if(t.kind==='hoe'&&t.verb!=='Zbieranie bulw')fields[x.job]=(fields[x.job]+1)%6
+x.load=t.out.map(a=>a.slice())
+if(t.verb==='Naprawa drogi')transfer(null,x,Math.min(bank,45),'Naprawa drogi',true)
+if(x.g[6]&&!rand(100))x.g[6]--
+if(x.g[7]&&!rand(1600))x.g[7]--}
+yield trip('Powrót do składu',people,yard)
+for(let x of people){x.dock=x.pos.slice();x.action=x.load.length?'Rozładunek':'Przegląd zapasów'}
+yield wait('Rozładunek w składzie',.8)
+for(let x of people){
+if(dist(x.pos,x.dock)===0&&Math.abs(x.pos[0]-550)<150&&x.pos[1]>=320&&x.pos[1]<=395){
+for(let [i,n] of x.load){x.g[i]+=n;notice=x.name+' → skład · '+goods[i]+' × '+n;if(i===5)eventLog(notice)}
+x.load=[]}
+if(x.c<45&&!food.some(i=>x.g[i]))transfer(null,x,Math.min(45,bank),'Zapomoga')}
+yield* trade()
+yield trip('Odbiór posiłków ze składu',people,yard)
+for(let x of people){let family=[x,by(x.mate),...x.parents.map(by)].filter(Boolean)
+let src=family.find(y=>food.some(i=>y.g[i]>(y===x?0:1)))
+if(src){let i=food.find(i=>src.g[i]);src.g[i]--;x.load=[[i,1]]}}
+yield trip('Powrót do domu',people,door)
+for(let x of people)x.action=x.load.length?'Kolacja':'Brak jedzenia'
+yield wait('Wieczór w domach',1)
+for(let x of people.slice()){
+if(x.load.length&&food.includes(x.load[0][0])){x.hunger=0;x.load=[]}else x.hunger++
 x.age++;if(x.age>=x.limit||x.hunger>=12)die(x,x.hunger>=12?'głód':'starość')}
 if(dry)dry--;day++
-if(cash()+bank!=50000||bank<0||people.some(x=>x.c<0||x.g.some(v=>v<0))){playing=false;throw Error('Błąd bilansu')}
 }
-function advance(n){phase=0;settled=false;while(n--&&people.length)tick();people.forEach(x=>{x.traded=false;x.employer=null;x.worksite=null});render()}
+function step(){
+if(!flow)flow=cycle()
+let next=flow.next()
+if(next.done){flow=null;stage=null}else stage=next.value
+if(cash()+bank!==50000||bank<0||people.some(x=>x.c<0||x.g.some(n=>n<0)))throw Error('Błąd bilansu')
+refresh=0}
+function spend(dt){
+if(!stage)step()
+let d=Math.min(dt,stage.duration-stage.t);clock+=d;stage.t+=d;if(stage.duration-stage.t<1e-8)stage.t=stage.duration;move(stage)
+if(people.some(x=>x.working&&x.task.kind==='mill'))spin+=d*150
+if(stage.t>=stage.duration-1e-8)step()
+return dt-d}
+function advance(n){let until=day+n;while(day<until&&people.length)spend(100);render()}
 function toggle(){playing=!playing;render()}
 function resetGame(){playing=false;render();if(confirm('Rozpocząć od nowa i usunąć bieżący stan?'))location.reload()}
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({day,bank,unit:'grosze',tax,dry,goods,jobs,people,dead,logs,events},null,2)],{type:'application/json'}));a.download='Brzeziny-'+day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function inventory(x){return x.g.map((v,i)=>v?goods[i]+' × '+v:'').filter(Boolean).join(' · ')||'Brak'}
 function inspect(id){playing=false;render();let x=by(id)
-$('person').innerHTML='<h2>'+label(x)+'</h2><p>'+jobs[x.job]+' · '+Math.floor(x.age/120)+' lat · '+fmt(x.c)+' monet</p><b>Zapasy i wyposażenie</b><p>'+inventory(x)+'</p><b>Rodzina</b><p>Para: '+(x.mate?label(by(x.mate)):'—')+'<br>Rodzice: '+(x.parents.map(i=>'#'+i).join(', ')||'—')+'<br>Dzieci: '+(people.concat(dead).filter(y=>y.parents.includes(id)).map(label).join(', ')||'—')+(x.due?'<br>Poród za '+(x.due-day+1)+' dni':'')+'</p><p>Dni bez posiłku: '+x.hunger+'</p><button onclick="gift('+id+')" '+(bank<100?'disabled':'')+'>Daj 1 monetę ze skarbca</button> <button class="bad" onclick="removePerson('+id+')">Uśmierć</button><p><b>Ostatnie operacje</b></p>'+logs.filter(l=>l[1]==label(x)||l[2]==label(x)).slice(0,8).map(l=>l[3]+' · '+(l[1]==label(x)?'−'+fmt(l[4]):'+'+fmt(l[4]-l[5]))).join('<br>')
+$('person').innerHTML='<h2>'+label(x)+'</h2><p>'+jobs[x.job]+' · '+Math.floor(x.age/120)+' lat · '+fmt(x.c)+' monet</p><b>'+x.action+'</b><p>'+x.reason+'<br>Niesie • '+loadText(x)+'</p><b>W składzie</b><p>'+inventory(x)+'</p><b>Rodzina</b><p>Para: '+(x.mate?label(by(x.mate)):'—')+'<br>Rodzice: '+(x.parents.map(i=>'#'+i).join(', ')||'—')+'<br>Dzieci: '+(people.concat(dead).filter(y=>y.parents.includes(id)).map(label).join(', ')||'—')+(x.due?'<br>Poród za '+(x.due-day+1)+' dni':'')+'</p><p>Dni bez posiłku: '+x.hunger+'</p><button onclick="gift('+id+')" '+(bank<100?'disabled':'')+'>Daj 1 monetę ze skarbca</button> <button class="bad" onclick="removePerson('+id+')">Uśmierć</button><p><b>Ostatnie operacje</b></p>'+logs.filter(l=>l[1]==label(x)||l[2]==label(x)).slice(0,8).map(l=>l[3]+' · '+(l[1]==label(x)?'−'+fmt(l[4]):'+'+fmt(l[4]-l[5]))).join('<br>')
 if(!$('modal').open)$('modal').showModal()}
 function gift(id){transfer(null,by(id),100,'Dar');inspect(id)}
 function removePerson(id){if(confirm('Uśmiercić '+label(by(id))+'?')){die(by(id),'ingerencja');$('modal').close();render()}}
@@ -122,12 +259,13 @@ $('run').textContent=playing?'Ⅱ Pauza':'▶ Start';$('run').disabled=!people.l
 $('date').innerHTML=(people.length?['Wiosna','Lato','Jesień','Zima'][s]:'Osada wymarła')+' · Rok '+(1+Math.floor(day/120))+'<br><small>Dzień '+(day%120+1)+' / 120'+(dry?' · Susza '+dry+' dni':'')+'</small>'
 $('seasonTint').innerHTML=rect(0,0,1100,550,dry?'#fab84866':['transparent','#c5dc3140','#ee8a3c66','#f6fbffbc'][s])
 draw()
+$('live').innerHTML='<span><b>Skład</b>　'+goods.map((g,i)=>g+' '+stock(i)).join(' · ')+'</span><br><span><b>W rękach</b>　'+(people.filter(x=>x.load.length).map(x=>x.name+' • '+loadText(x)).join(' / ')||'—')+'</span><span>'+notice+'</span>'
 $('stats').innerHTML=[['Mieszkańcy',people.length,(serial-10)+' narodzin · '+dead.length+' zgonów'],['W obiegu',fmt(c),'Portfele mieszkańców'],['Skarbiec',fmt(bank),'Podatek '+tax+'%'],['Wszystkie monety',fmt(c+bank),c+bank==50000?'✓ Bilans zgodny':'Błąd bilansu'],['Żywność',sum(food,stock)+' porcji',people.filter(x=>x.hunger).length+' osób bez posiłku']].map(r=>'<article><small>'+r[0]+'</small><b>'+r[1]+'</b><small>'+r[2]+'</small></article>').join('')
 $('tabs').innerHTML=['Mieszkańcy','Rynek i zapasy','Transakcje','Kronika'].map((v,i)=>'<button class="'+(i==tab?'on':'')+'" onclick="tab='+i+';render()">'+v+'</button>').join('')
-$('panel').innerHTML=tab==0?table('Osoba ↗|Wiek|Zajęcie|Monety|Stan|Majątek rzeczowy',people.map(x=>[label(x),Math.floor(x.age/120),jobs[x.job],fmt(x.c),x.hunger?'<span class="bad">Głód '+x.hunger+'/12</span>':x.action,inventory(x)])):
-tab==1?table('Towar|Łącznie|Na sprzedaż|Najniższa cena|Sprzedawcy i ceny',goods.map((v,i)=>{let sellers=people.filter(x=>x.g[i]>(i>=6?1:0)).sort((a,b)=>price(a,i)-price(b,i));return [v,stock(i),sum(sellers,x=>x.g[i]-(i>=6?1:0)),sellers.length?fmt(price(sellers[0],i)):'—',sellers.map(x=>label(x)+' · '+fmt(price(x,i))).join(' / ')]})):
+$('panel').innerHTML=tab==0?table('Osoba ↗|Wiek|Zajęcie|Monety|Stan|Niesie|W składzie',people.map(x=>[label(x),Math.floor(x.age/120),jobs[x.job],fmt(x.c),x.hunger?'<span class="bad">Głód '+x.hunger+'/12</span>':x.action,loadText(x),inventory(x)])):
+tab==1?table('Towar|Łącznie|Na sprzedaż|Najniższa cena|Sprzedawcy i ceny',goods.map((v,i)=>{let sellers=people.filter(x=>supply(x,i)).sort((a,b)=>price(a,i)-price(b,i));return [v,stock(i),sum(sellers,x=>supply(x,i)),sellers.length?fmt(price(sellers[0],i)):'—',sellers.map(x=>label(x)+' · '+fmt(price(x,i))).join(' / ')]})):
 tab==2?table('Dzień od startu|Płaci|Otrzymuje|Operacja|Brutto|Podatek|Netto',logs.map(([d,a,b,w,n,t])=>[d+1,a,b,w,fmt(n),fmt(t),fmt(n-t)])):table('Dzień od startu|Wydarzenie',events.map(([d,t])=>[d+1,t]))
-$('info').textContent=['Kliknij osobę, aby zobaczyć rodzinę i majątek.','Ceny w monetach za sztukę.','Ostatnie 500 operacji.','Ostatnie 300 wydarzeń.'][tab]+'   •   Ostatni dzień: obrót z płacami '+fmt(volume)+' · podatki '+fmt(taxes)
+$('info').textContent=['Kliknij osobę, aby zobaczyć rodzinę i majątek.','Ceny w monetach za sztukę.','Ostatnie 500 operacji.','Ostatnie 300 wydarzeń.'][tab]+'   •   Bieżący dzień: obrót z płacami '+fmt(volume)+' · podatki '+fmt(taxes)
 }
 const xs=[146,348,550,752,954],ys=[153,322,493],market=[550,322]
 const sites=[[550,153],[348,153],[752,153],[348,322],[146,153],[954,153],[954,322],[146,322],[752,322],[550,322],[752,322]]
@@ -157,8 +295,8 @@ s+=path(river,'#658e60',70)+path(river,'#b4d9b7',55)+path(river,'#52b5bc',48)+pa
 let roads=ys.map(y=>'M80 '+y+'H1020').join('')+xs.map(x=>'M'+x+' 153V493').join('')
 s+=path(roads,'#ae985e',35)+path(roads,'#e1c080',31)+path(roads,'#eacc93',23)
 s+=many(340,i=>i%2?rect(xs[rnd(5)]+rnd(22)-11,152+rnd(340),4,2,'#c7a670'):rect(86+rnd(920),ys[rnd(3)]+rnd(24)-12,5,2,'#c7a670'))
-s+=many(52,i=>tree(i*22,25+rnd(17),.8))+many(22,i=>tree(rnd(56),i*26,.85))+many(30,i=>tree(81+rnd(126),75+rnd(41),.6+rnd(5)/10))
-s+=at(348,111,farm(false))+at(752,111,farm(true))
+s+=many(52,i=>tree(i*22,25+rnd(17),.8))+many(22,i=>tree(rnd(56),i*26,.85))
+s+=rect(392,300,316,72,'#e5c992',13)+at(649,265,house('#765038'),.60)+sign('Skład',649,282)
 s+=at(550,110,house('#505d78')+[-64,39].map(x=>rect(x,-61,27,61,'#697475')+rect(x,-61,20,59,'#b2b6aa')+rect(x+8,-44,5,13,dark)+many(3,i=>rect(x+i*10,-68,7,10,'#b2b6aa'))).join('')+rect(0,-101,3,29,dark)+path('M3 -101H31L22 -93 31 -86H3Z','#bd4038'))
 s+=at(954,112,at(0,-58,fence())+many(3,i=>at(i*41-48,-17-i%2*14,rect(-11,-3,4,10,dark)+rect(8,-3,4,10,dark)+rect(-15,-18,30,17,cream,6)+rect(-8,-18,11,11,dark,4)+rect(9,-20,12,14,dark,3)))+fence())
 s+=at(146,274,path('M-35 0L-22 -66H22L35 0Z',cream)+path('M-36 -64L0 -96 36 -64Z','#a2492d')+rect(-9,-25,18,25,dark)+'<g transform="translate(0 -59)"><g id="wheel">'+many(4,i=>'<g transform="rotate('+90*i+')">'+rect(-2,-55,4,55,dark)+rect(1,-55,11,38,'#f8eaca')+rect(10,-55,2,38,wood)+'</g>')+oval(0,0,6,6,dark)+'</g></g>')
@@ -173,53 +311,61 @@ $('land').innerHTML=s}
 const colors=['#8c396e','#c44635','#3067a7','#e8e4d7','#ae4928','#337f70','#855631','#5780a0','#476333','#ae5980']
 function sprite(x){
 let color=colors[(x.id-1)%10],hair=['#492d28','#9a4a27','#efac50'][x.id%3]
-return '<g class="walker" id="w'+x.id+'" onclick="inspect('+x.id+')" tabindex="0" onkeydown="if(event.key===\'Enter\')inspect('+x.id+')"><title></title>'+rect(-19,-46,38,52,'transparent')+oval(0,1,13,4,'#30403055')+'<g class="body">'+rect(-7,-10,5,11,dark)+rect(2,-10,5,11,dark)+rect(-11,-22,22,11,color,4)+rect(-11,-15,4,6,'#f4b77a')+rect(7,-15,4,6,'#f4b77a')+rect(-8,-23,16,16,color,2)+rect(-8,-12,16,3,dark)+rect(-2,-12,4,3,'#ffc554')+rect(-9,-37,18,15,hair,3)+rect(-7,-33,14,12,'#ffd098',3)+rect(-5,-30,3,4,dark)+rect(3,-30,3,4,dark)+(x.job==0?path('M-10 -35L-11 -45 -4 -40 0 -46 5 -40 10 -45 9 -35Z','#ffcb32'):x.job==1||x.job==2?rect(-13,-36,26,4,'#d39333')+rect(-8,-42,16,7,'#ffdb68'):x.f?rect(-8,-39,16,4,color):'')+'</g><text y="17" text-anchor="middle" font-size="12" font-weight="700" fill="white" stroke="#283c2e" stroke-width="3" paint-order="stroke">'+x.name+'</text></g>'}
-let phase=0,clock=0,stamp=0,roster='',settled=false
-function route(a,b,t){
-let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.abs(dx)+Math.abs(dy),z=l*Math.min(1,Math.max(0,t))
-return [a[0]+Math.sign(dx)*Math.min(z,Math.abs(dx)),a[1]+Math.sign(dy)*Math.max(0,z-Math.abs(dx))]}
-function lineup(group,x){
-let i=Math.max(0,group.indexOf(x)),n=Math.min(5,group.length-5*Math.floor(i/5))
-return [(i%5-(n-1)/2)*46,Math.floor(i/5)*36]}
-function employer(){return people.filter(y=>adult(y)&&y.job>0&&y.job<8&&y.c>400).sort((a,b)=>b.c-a.c)[0]}
-function place(x){
-if(!x.worksite){let boss=[8,9].includes(x.job)?employer():null;x.employer=boss?.id;x.worksite=sites[boss?boss.job:x.job]}
-let h=home(x),w=x.worksite,m=x.traded?market:w
-let a=lineup(people.filter(y=>home(y)[0]==h[0]),x)
-let b=lineup(people.filter(y=>y.worksite==w),x)
-let c=x.traded?lineup(people.filter(y=>y.traded||y.worksite==market),x):b
-if(w===market&&!x.traded)c=lineup(people.filter(y=>y.traded||y.worksite==market),x)
-function travel(start,end,from,to,t){
-t=Math.max(0,Math.min(1,t))
-if(start===end)return start.map((v,i)=>v+from[i]*(1-t)+to[i]*t)
-let p=route(start,end,t)
-return p.map((v,i)=>v+from[i]*Math.max(0,1-t*6)+to[i]*Math.max(0,t*6-5)+(i?x.id%3*5-5:x.id%4*7-10)*Math.min(1,t*6,(1-t)*6))}
-return phase<.4?travel(h,w,a,b,phase/.34):phase<.7?travel(w,m,b,c,(phase-.4)/.22):travel(m,h,c,a,(phase-.7)/.28)}
+return '<g class="walker" id="w'+x.id+'" onclick="inspect('+x.id+')" tabindex="0" onkeydown="if(event.key===\'Enter\')inspect('+x.id+')"><title></title>'+rect(-19,-46,38,52,'transparent')+oval(0,1,13,4,'#30403055')+'<g class="body">'+rect(-7,-10,5,11,dark)+rect(2,-10,5,11,dark)+rect(-11,-22,22,11,color,4)+rect(-11,-15,4,6,'#f4b77a')+rect(7,-15,4,6,'#f4b77a')+rect(-8,-23,16,16,color,2)+rect(-8,-12,16,3,dark)+rect(-2,-12,4,3,'#ffc554')+rect(-9,-37,18,15,hair,3)+rect(-7,-33,14,12,'#ffd098',3)+rect(-5,-30,3,4,dark)+rect(3,-30,3,4,dark)+(x.job==0?path('M-10 -35L-11 -45 -4 -40 0 -46 5 -40 10 -45 9 -35Z','#ffcb32'):x.job==1||x.job==2?rect(-13,-36,26,4,'#d39333')+rect(-8,-42,16,7,'#ffdb68'):x.f?rect(-8,-39,16,4,color):'')+'</g><g class="gear"></g><text y="17" text-anchor="middle" font-size="12" font-weight="700" fill="white" stroke="#283c2e" stroke-width="3" paint-order="stroke">'+x.name+'</text></g>'}
+const cargoColors=['#edb537','#ba773a','#e9dfbc','#da862e','#d1edef','#b6743d','#697583','#814625']
+function cargo(i){
+if(i===5)return many(3,j=>rect(-13,-j*6-4,25,6,wood,2)+oval(10,-j*6-1,4,3,'#ecc181'))
+return rect(-9,-12,18,14,dark,3)+rect(-7,-11,14,11,cargoColors[i],2)+rect(-8,-7,16,2,cream)}
+function tool(x,f){
+let k=x.task.kind,swing=Math.sin(f*8*Math.PI)
+let handle=rect(-2,-24,4,29,wood)
+let item={axe:handle+path('M0 -23L13 -28V-15L0 -18Z','#e7ecf0'),hoe:handle+rect(-3,-25,14,5,'#c7ccd1'),hammer:handle+rect(-7,-24,15,8,dark),milk:rect(-6,-3,14,12,'#bacbd6')+rect(-6,-4,14,3,'white'),bake:oval(0,-5,12,7,'#eb9c32')+path('M-3 -10L1 -3M2 -10L6 -3',cream,2),mill:cargo(2),list:rect(-5,-12,12,17,cream)+rect(-3,-9,8,2,dark)+rect(-3,-5,8,2,dark)}[k]
+return '<g transform="translate(10 '+(-16+swing*3)+') rotate('+(['axe','hoe','hammer'].includes(k)?50+swing*52:12*swing)+')">'+item+'</g>'}
+function farmView(j,f){
+let worker=people.find(x=>x.working&&x.job===j&&x.task.verb!=='Zbieranie bulw'&&x.task.kind==='hoe')
+let progress=worker?f:0
+return at(sites[j][0],111,rect(-73,-78,146,80,'#84552e',5)+many(11,i=>{
+let level=(fields[j]+(i<progress*11?1:0))%6
+return at(i*12-62,0,rect(-5,-76,10,75,'#ac7244')+(level?many(6,n=>at(0,-7-12*n,j===2?oval(0,0,6,4,'#497541')+oval(-2,-2,4,3,'#a1cf55'):path('M-4 0L-6 -10 -1 -5 1 -14 3 -6 6 -10 4 0Z',level===5?'#ffcd46':'#93c74c'),.37+level*.13)):''))
+}))}
+let terrainKey=''
 function draw(){
+let f=stage?stage.t/stage.duration:0
 let key=people.map(x=>x.id+'-'+x.job).join()
-if(key!=roster){$('actors').innerHTML=people.map(sprite).join('');roster=key}
-for(let x of people)if(!x.worksite){let boss=[8,9].includes(x.job)?employer():null;x.employer=boss?.id;x.worksite=sites[boss?boss.job:x.job]}
-for(let x of people){
-let el=$('w'+x.id),[u,v]=place(x)
-let walking=phase<.34||(x.traded&&phase>=.4&&phase<.62)||(phase>=.7&&phase<.98)
-let step=walking?Math.sin(clock*13+x.id):0
-el.setAttribute('transform','translate('+u+' '+v+') scale('+(adult(x)?1:.75)+')')
-let body=el.querySelector('.body')
-body.setAttribute('transform','translate(0 '+(-Math.abs(step)*2)+') rotate('+step*5+')')
-body.children[0].setAttribute('y',-10+step*3);body.children[1].setAttribute('y',-10-step*3)
-el.firstChild.textContent=label(x)+' • '+(phase<.34?'Droga do pracy':phase>=.7?'Powrót do domu':x.traded?'Targ':jobs[x.job])+' • '+fmt(x.c)
+if(key!==roster){$('actors').innerHTML=people.map(sprite).join('');roster=key}
+let worker=people.find(x=>x.working&&x.task.kind==='axe')
+let mark=[day,...fields,...forest,worker?.id,people.some(x=>x.working)?Math.floor(f*45):-1].join()
+if(terrainKey!==mark){
+terrainKey=mark
+$('plots').innerHTML=farmView(1,f)+farmView(2,f)+many(8,i=>{
+let [u,v]=treePos(i),fall=worker?.task.tree===i?Math.max(0,(f-.72)/.28):0
+return forest[i]>day?at(u,v,rect(-5,-9,10,10,wood)+oval(0,-9,6,3,cream)+tree(8,0,(6-forest[i]+day)*.085)):at(u,v,'<g transform="rotate('+(fall*85)+')">'+tree(0,0,.68)+'</g>')})
 }
-$('wheel').setAttribute('transform','rotate('+clock*22+')')
-$('time').textContent=!people.length?'Koniec':phase<.34?'Poranek · droga do pracy':phase<.4?'Praca':phase<.7?'Popołudnie · handel':'Wieczór · powrót'
+for(let x of people){
+init(x)
+let el=$('w'+x.id),[u,v]=x.pos
+let farm=x.working&&(x.job===1||x.job===2)&&x.task.kind==='hoe'&&x.task.verb!=='Zbieranie bulw'
+let step=x.walk||farm?Math.sin(clock*16+x.id):0
+el.setAttribute('transform','translate('+u+' '+v+') scale('+(adult(x)?1:.77)+')')
+let body=el.querySelector('.body')
+body.setAttribute('transform','translate(0 '+(-Math.abs(step)*2)+') rotate('+(step*5+(x.working?Math.sin(f*8*Math.PI)*8:0))+')')
+body.children[0].setAttribute('y',-10+step*3);body.children[1].setAttribute('y',-10-step*3)
+el.querySelector('.gear').innerHTML=x.working?tool(x,f):x.load.length?at(14,-12,cargo(x.load[0][0])+rect(5,-23,18,13,'#254535',3)+'<text x="14" y="-13" fill="white" text-anchor="middle" font-size="10">'+x.load[0][1]+'</text>'):''
+el.firstChild.textContent=label(x)+' • '+x.action+' • '+loadText(x)+' • '+fmt(x.c)}
+$('wheel').setAttribute('transform','rotate('+spin+')')
+$('fx').innerHTML=deals.map(d=>{
+if(!people.includes(d.x)||!people.includes(d.y)||!['Wymiana towaru i monet','Rozliczenie'].includes(stage?.title))return ''
+let t=d.done?1:f
+return at(d.left[0]+19,322,at(19-38*t,-46-12*Math.sin(t*Math.PI),cargo(d.i),.75)+oval(-19+38*t,-37,5,5,'#ffcb36')+sign(d.done?'✓ '+fmt(d.k*d.p):goods[d.i]+' ×'+d.k,0,-80))}).join('')+at(444,264,many(Math.min(7,Math.ceil(stock(5)/4)),i=>at(0,-i*6,cargo(5),.72))+sign('Drewno · '+stock(5),0,18))
+$('time').textContent=people.length?stage?.title||'Świt':'Koniec'
 }
 function frame(now){
-let dt=stamp?Math.min(.1,(now-stamp)/1000):0;stamp=now
+let dt=stamp?Math.min(.12,(now-stamp)/1000):0;stamp=now
 if(playing&&people.length){
-clock+=dt;phase+=dt*Number($('speed').value)
-if(phase>=.4&&!settled){settled=true;tick();render()}
-if(phase>=1){phase%=1;settled=false;people.forEach(x=>{x.traded=false;x.employer=null;x.worksite=null});render()}
-draw()}
+let left=dt*Number($('speed').value)
+while(left>1e-8&&people.length)left=spend(left)
+refresh-=dt
+if(refresh<=0){render();refresh=.45}else draw()}
 requestAnimationFrame(frame)}
-build();eventLog('Założenie Brzezin • 10 mieszkańców i 500 monet');render();draw();requestAnimationFrame(frame)
-
+build();eventLog('Założenie Brzezin • 10 mieszkańców i 500 monet');render();requestAnimationFrame(frame)
 </script></html>
