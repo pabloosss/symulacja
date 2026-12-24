@@ -1,28 +1,21 @@
 <!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brzeziny • Kronika osady</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#213d36;font:14px system-ui;font-variant-numeric:tabular-nums}main{max-width:1260px;margin:auto;padding:20px}header,.bar,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}h1,h2{font: bold 32px Georgia;margin:0 auto 0 0}h2{font-size:21px}small,label{color:#64736c;font-size:12px}button,select,input{font:inherit;color:inherit;border:1px solid #d5d9cd;border-radius:7px;padding:9px;background:#fffdf6;cursor:pointer}button:hover,tr:hover{background:#e8efdf}.on,#run{background:#205744;color:white}#run{min-width:106px}#scene{position:relative;margin:16px 0;border-radius:15px;overflow:hidden;background:#abd4d2}svg{display:block;width:100%;height:174px}#date{position:absolute;top:15px;left:16px;background:#183c34ed;padding:12px 17px;color:white;border-radius:9px;font:20px Georgia}#date small{color:#fae3aa}#stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}article,section,details{background:#fffef9;border:1px solid #e1dfd3;border-radius:11px;padding:15px}article b{display:block;font: bold 26px Georgia;margin:6px 0}article:nth-child(4){background:#f9edc9}nav{margin:18px 0 10px}nav button{font-weight:600}section{overflow:auto;padding:0}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:10px 14px;border-bottom:1px solid #ebe8de}th{font-size:12px;background:#e7ebdf}td:nth-child(1){font-weight:600}td.cash{color:#88570c;font-weight:bold}tr[data-id],summary{cursor:pointer}p,footer{line-height:1.55}footer{margin:12px 0}details{margin-top:12px}dialog{border:none;border-radius:15px;width:min(560px,96vw);color:inherit;padding:24px}dialog::backdrop{background:#102e2977}#info{margin-right:auto}.bad{color:#ab3022}input{width:75px} @media(max-width:750px){main{padding:10px}#stats{grid-template-columns:repeat(2,1fr)}article:last-child{grid-column:span 2}h1{width:100%}svg{width:900px;margin-left:-260px}td,th{padding:9px}article{padding:10px}}
-</style>
-<main><header><h1>Brzeziny</h1><button id="run" onclick="toggle()">▶ Start</button><button onclick="advance(1)">+ dzień</button><button onclick="advance(120)">+ rok</button><select id="speed" aria-label="Tempo"><option value="1">1 dzień/s</option><option value="5">5 dni/s</option><option value="20">20 dni/s</option><option value="100">100 dni/s</option></select><button onclick="resetGame()">Od nowa</button></header>
-<div id="scene"><svg viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice"><defs>
-<g id="tree"><path stroke="#574836" stroke-width="5" d="M0 0V-30"/><path fill="#285947" d="M-17-8L0-56 17-8Z"/><path fill="#438160" d="M-16-22L0-63 13-22Z"/></g>
-<g id="home"><path fill="#eac88d" d="M0 0V-33L20-54 76-33V0"/><path fill="#fbdfa7" d="M0 0V-33L20-54 40-33V0"/><path fill="#aa4c32" d="M-6-30L20-59H58L83-30H40L20-52 2-30"/><path fill="#503e31" d="M14 0V-21H26V0M49-12V-23H60V-12"/></g></defs>
-<circle cx="910" cy="39" r="31" fill="#ffefbe"/><path fill="#78a592" d="M0 80Q130 0 330 68Q510-28 740 69Q850 26 990 60Q1100 5 1200 40V180H0"/>
-<path id="grass" fill="#9abb68" d="M0 95Q200 55 520 86T1200 67V180H0"/>
-<path d="M670 193Q450 147 670 122T820 86" stroke="#edd09a" stroke-width="28" fill="none"/>
-<g id="woods"></g><g stroke="#c48b37" stroke-width="10" id="fields"></g>
-<use href="#home" x="400" y="106"/><use href="#home" x="508" y="99"/><use href="#home" x="685" y="100"/><use href="#home" x="758" y="145"/><use href="#home" x="360" y="153"/>
-<path fill="#ffe2ae" d="M887 117L895 48H931L942 117"/><path fill="#8d422f" d="M884 51L913 22 943 51"/><g stroke="#654834" stroke-width="7" transform="translate(913 55)"><g id="wheel"><path d="M-40 0H40M0-40V40"/></g></g><g id="dots"></g></svg><div id="date"></div></div>
+.mapbar{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:12px;background:#1f463a;color:#fff4d8;padding:10px 16px;border-radius:12px 12px 0 0}.mapbar small{color:#e5e9d8;margin-left:auto}#scene{margin:0 0 12px;border-radius:0 0 12px 12px;overflow:auto}#scene svg{height:auto;width:100%;margin:0;min-width:870px}#date{position:static;background:none;padding:0;font:600 15px system-ui}#date br{display:none}#date small{margin-left:12px}.walker{cursor:pointer}.walker:hover .body{filter:drop-shadow(0 0 4px white)}.quiet .walker:not(:hover) text{display:none}article{padding:10px 15px}article b{margin:2px 0;font-size:23px}main{padding-top:12px}</style>
+<main><header><h1>Brzeziny</h1><button id="run" onclick="toggle()">▶ Start</button><button onclick="advance(1)">+ dzień</button><button onclick="advance(120)">+ rok</button><select id="speed" aria-label="Tempo"><option value="0.05">Dzień w 20 s</option><option value="0.1" selected>Dzień w 10 s</option><option value="0.25">Dzień w 4 s</option><option value="1">Dzień w 1 s</option></select><button onclick="document.getElementById('actors').classList.toggle('quiet')">Imiona</button><button onclick="resetGame()">Od nowa</button></header>
+<div class="mapbar"><b id="date"></b><span id="time"></span><small>Kliknij postać, aby zobaczyć jej rodzinę i majątek</small></div>
+<div id="scene"><svg viewBox="0 0 1100 550" xmlns="http://www.w3.org/2000/svg"><g id="land"></g><g id="actors"></g></svg></div>
 <div id="stats"></div><nav id="tabs"></nav><section id="panel"></section>
 <footer><span id="info"></span><button onclick="download()">Pobierz stan JSON</button></footer>
 <details><summary>Tryb Boga · podatki i zdarzenia</summary><p class="bar">Podatek od sprzedaży i płac <input id="rate" type="number" min="0" max="60" value="10" onchange="tax=Math.round(Math.max(0,Math.min(60,+this.value)));this.value=tax;eventLog('Podatek '+tax+'%');render()"> % <button onclick="dry=30;eventLog('Susza na 30 dni');render()">Susza na 30 dni</button><button onclick="dry=0;render()">Zakończ suszę</button></p>Wybierz osobę w tabeli, żeby przekazać jej pieniądze ze skarbca lub zakończyć jej życie.</details>
 <details><summary>Zasady i uproszczenia modelu</summary><p>Rok ma 120 dni. Dwa gospodarstwa zbierają co 6 dni po 27 jednostek pszenicy i 16 ziemniaków, zimą korzystają z zapasów. Susza zmniejsza zbiory o 75%. Młyn miele ziarno na mąkę, piekarnia wypieka dwa chleby z jednej mąki i zużywa drewno. Jedna sztuka jedzenia wystarcza na dzień. Po 3 dniach głodu dorośli mogą szukać dzikich bulw poza zimą i suszą. Po 12 dniach bez posiłku następuje śmierć.</p>
 <p>Najpierw rodzina dzieli się zapasami. Kupujący wybiera najtańszą dostępną ofertę. Cena zależy od zapasów. Podatek od wartości transakcji po zaokrągleniu do grosza trafia do skarbca. Król płaci najuboższym dorosłym za prace publiczne i pomaga głodnym. Narzędzia zwiększają wydajność, meble i narzędzia zużywają się. Zasoby lasu i pastwisk odnawiają się automatycznie.</p>
-<p>Dorośli dobierają się w pary z wykluczeniem wspólnych rodziców i dziadków oraz bezpośrednich przodków. Ciąża trwa 90 dni. Spadek otrzymują żyjące dzieci, potem partner lub rodzic. Bez spadkobiercy gotówka trafia do skarbca, rzeczy do najuboższego. Dorosły zastępuje brakującego specjalistę. Mapa jest ilustracją, kropki oznaczają mieszkańców. Gra działa w pamięci otwartej karty. JSON to raport, bez funkcji wczytywania.</p></details></main>
+<p>Dorośli dobierają się w pary z wykluczeniem wspólnych rodziców i dziadków oraz bezpośrednich przodków. Ciąża trwa 90 dni. Spadek otrzymują żyjące dzieci, potem partner lub rodzic. Bez spadkobiercy gotówka trafia do skarbca, rzeczy do najuboższego. Dorosły zastępuje brakującego specjalistę. Postacie idą do pracy, uczestnicy wymiany odwiedzają targ i wszyscy wracają do domów. Produkcja, handel i demografia są rozliczane razem po fazie pracy. Budynki są wspólne. Przyciski + dzień i + rok pomijają animacje. Gra działa w pamięci otwartej karty. JSON to raport, bez funkcji wczytywania.</p></details></main>
 <dialog id="modal"><button style="float:right" onclick="modal.close()">Zamknij</button><div id="person"></div></dialog>
 <script>
 const $=id=>document.getElementById(id),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],fmt=n=>(n/100).toFixed(2).replace('.',','),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0)
 const jobs=['Korona','Rolnictwo','Rolnictwo','Piekarnia','Wyrąb','Hodowla','Ciesielstwo','Młyn','Prace najemne','Prace najemne','Dziecko'],goods=['Pszenica','Ziemniaki','Mąka','Chleb','Mleko','Drewno','Narzędzia','Meble'],base=[10,8,20,35,15,20,250,600],food=[1,3,4],names='Kazimierz Helena Jan Anna Piotr Maria Tomasz Zofia Adam Katarzyna'.split(' ')
-let people=[],dead=[],bank=15000,day=0,tax=10,dry=0,logs=[],events=[],tab=0,playing=false,serial=0,volume=0,taxes=0,season=()=>Math.floor(day%120/30)
+let people=[],dead=[],bank=15000,day=0,tax=10,dry=0,logs=[],events=[],tab=0,playing=true,serial=0,volume=0,taxes=0,season=()=>Math.floor(day%120/30)
 function add(name,f,age,job,cash,parents=[]){
 let x={id:++serial,name,f,age:age*120,job,c:cash,g:goods.map(()=>0),parents,mate:0,due:0,hunger:0,limit:(60+rand(31))*120+rand(120),action:'Odpoczynek'}
 people.push(x);return x}
@@ -40,7 +33,7 @@ function price(x,i){return Math.max(1,Math.round(base[i]*Math.max(.35,1.3-x.g[i]
 function buy(x,i,n){
 let offers=people.filter(y=>y!==x&&y.g[i]>(i>=6?1:0)).sort((a,b)=>price(a,i)-price(b,i))
 for(let y of offers){let p=price(y,i),k=Math.min(n,y.g[i]-(i>=6?1:0),Math.floor(x.c/p))
-if(k&&transfer(x,y,k*p,goods[i]+' × '+k,true)){x.g[i]+=k;y.g[i]-=k;n-=k;if(!n)break}}}
+if(k&&transfer(x,y,k*p,goods[i]+' × '+k,true)){x.traded=y.traded=true;x.g[i]+=k;y.g[i]-=k;n-=k;if(!n)break}}}
 function work(x){
 let g=x.g,j=x.job,bonus=g[6]?1:0;x.action='Odpoczynek'
 if(j==1||j==2){x.action=season()==3?'Przegląd zapasów':'Praca na polu'
@@ -92,7 +85,7 @@ for(let i=order.length-1;i>0;i--){let j=rand(i+1);[order[i],order[j]]=[order[j],
 order.forEach(work)
 if(season()!=3&&!dry)for(let x of adults)if(x.hunger>=3&&rand(2)){x.g[1]++;x.action='Zbieranie dzikich bulw'}
 for(let x of adults.filter(x=>x.job==8||x.job==9)){
-let boss=adults.filter(y=>y.job>0&&y.job<8&&y.c>400).sort((a,b)=>b.c-a.c)[0]
+let boss=(phase?by(x.employer):null)||employer()
 if(boss&&transfer(boss,x,45,'Pomoc w warsztacie lub gospodarstwie',true)){x.action='Pomoc • '+boss.name;if(boss.job==3&&boss.g[2]&&boss.g[5]){boss.g[2]--;boss.g[5]--;boss.g[3]+=2}
 else if(boss.job==7&&boss.g[0]){boss.g[0]--;boss.g[2]++}
 else if(boss.job==5)boss.g[4]++
@@ -112,7 +105,7 @@ x.age++;if(x.age>=x.limit||x.hunger>=12)die(x,x.hunger>=12?'głód':'starość')
 if(dry)dry--;day++
 if(cash()+bank!=50000||bank<0||people.some(x=>x.c<0||x.g.some(v=>v<0))){playing=false;throw Error('Błąd bilansu')}
 }
-function advance(n){while(n--&&people.length)tick();render()}
+function advance(n){phase=0;settled=false;while(n--&&people.length)tick();people.forEach(x=>{x.traded=false;x.employer=null;x.worksite=null});render()}
 function toggle(){playing=!playing;render()}
 function resetGame(){playing=false;render();if(confirm('Rozpocząć od nowa i usunąć bieżący stan?'))location.reload()}
 function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({day,bank,unit:'grosze',tax,dry,goods,jobs,people,dead,logs,events},null,2)],{type:'application/json'}));a.download='Brzeziny-'+day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
@@ -127,9 +120,8 @@ function render(){
 let c=cash(),s=season()
 $('run').textContent=playing?'Ⅱ Pauza':'▶ Start';$('run').disabled=!people.length
 $('date').innerHTML=(people.length?['Wiosna','Lato','Jesień','Zima'][s]:'Osada wymarła')+' · Rok '+(1+Math.floor(day/120))+'<br><small>Dzień '+(day%120+1)+' / 120'+(dry?' · Susza '+dry+' dni':'')+'</small>'
-$('grass').setAttribute('fill',dry?'#d9b866':['#99bb69','#8ba95c','#d49b51','#eef2ed'][s])
-$('wheel').setAttribute('transform','rotate('+day*23+')')
-$('dots').innerHTML=people.map((x,i)=>'<circle cx="'+(450+(x.id*87+day*5)%265)+'" cy="'+(118+i*17%54)+'" r="5" stroke="white" fill="'+(x.hunger?'#c73c21':'#21493d')+'"><title>'+label(x)+'</title></circle>').join('')
+$('seasonTint').innerHTML=rect(0,0,1100,550,dry?'#fab84866':['transparent','#c5dc3140','#ee8a3c66','#f6fbffbc'][s])
+draw()
 $('stats').innerHTML=[['Mieszkańcy',people.length,(serial-10)+' narodzin · '+dead.length+' zgonów'],['W obiegu',fmt(c),'Portfele mieszkańców'],['Skarbiec',fmt(bank),'Podatek '+tax+'%'],['Wszystkie monety',fmt(c+bank),c+bank==50000?'✓ Bilans zgodny':'Błąd bilansu'],['Żywność',sum(food,stock)+' porcji',people.filter(x=>x.hunger).length+' osób bez posiłku']].map(r=>'<article><small>'+r[0]+'</small><b>'+r[1]+'</b><small>'+r[2]+'</small></article>').join('')
 $('tabs').innerHTML=['Mieszkańcy','Rynek i zapasy','Transakcje','Kronika'].map((v,i)=>'<button class="'+(i==tab?'on':'')+'" onclick="tab='+i+';render()">'+v+'</button>').join('')
 $('panel').innerHTML=tab==0?table('Osoba ↗|Wiek|Zajęcie|Monety|Stan|Majątek rzeczowy',people.map(x=>[label(x),Math.floor(x.age/120),jobs[x.job],fmt(x.c),x.hunger?'<span class="bad">Głód '+x.hunger+'/12</span>':x.action,inventory(x)])):
@@ -137,8 +129,97 @@ tab==1?table('Towar|Łącznie|Na sprzedaż|Najniższa cena|Sprzedawcy i ceny',go
 tab==2?table('Dzień od startu|Płaci|Otrzymuje|Operacja|Brutto|Podatek|Netto',logs.map(([d,a,b,w,n,t])=>[d+1,a,b,w,fmt(n),fmt(t),fmt(n-t)])):table('Dzień od startu|Wydarzenie',events.map(([d,t])=>[d+1,t]))
 $('info').textContent=['Kliknij osobę, aby zobaczyć rodzinę i majątek.','Ceny w monetach za sztukę.','Ostatnie 500 operacji.','Ostatnie 300 wydarzeń.'][tab]+'   •   Ostatni dzień: obrót z płacami '+fmt(volume)+' · podatki '+fmt(taxes)
 }
-$('woods').innerHTML=Array.from({length:44},(_,i)=>'<use href="#tree" x="'+(i<25?i*14:960+(i-25)*14)+'" y="'+(95+i*37%70)+'"/>').join('')
-$('fields').innerHTML=Array.from({length:13},(_,i)=>'<path d="M'+(230+i*14)+' 180l64-45"/>').join('')
-eventLog('Założenie Brzezin • 10 mieszkańców i 500 monet');render()
-setInterval(()=>{if(playing)advance(+$('speed').value)},1000)
+const xs=[146,348,550,752,954],ys=[153,322,493],market=[550,322]
+const sites=[[550,153],[348,153],[752,153],[348,322],[146,153],[954,153],[954,322],[146,322],[752,322],[550,322],[752,322]]
+const places=['Gród','Pszenica','Ziemniaki','Piekarnia','Las','Zagroda','Warsztat','Młyn','Studnia','Targ','Studnia']
+const home=x=>[xs[Math.floor((x.id-1)/2)%5],493]
+let seed=72
+function rnd(n){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const at=(x,y,s,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>'
+const path=(d,c,w=0)=>'<path d="'+d+'" '+(w?'fill="none" stroke="'+c+'" stroke-width="'+w+'"':'fill="'+c+'"')+'/>'
+const oval=(x,y,w,h,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+w+'" ry="'+h+'" fill="'+c+'"/>'
+const dark='#513830',wood='#94603d',cream='#ffe4ad',shadow='#35563855'
+function tree(x,y,k){
+let c=['#23614c','#40793e','#226452'][rnd(3)]
+return at(x,y,oval(4,0,22,6,shadow)+rect(-4,-24,8,24,wood)+many(3,i=>at(0,-i*14,path('M-22 -9L0 -47 22 -9Z',c)+path('M-22 -9L0 -47 -3 -17Z','#69a553'))),k)}
+function house(color){
+return oval(6,0,63,9,shadow)+rect(-46,-48,92,48,dark)+rect(-42,-43,84,38,cream)+rect(-33,-83,13,38,wood)+rect(-36,-85,19,6,dark)+path('M-58 -39L-36 -76H36L58 -39Z',dark)+path('M-56 -45L-35 -79H35L56 -45Z',color)+many(3,i=>rect(-38-i*6,-75+i*11,76+i*12,2,'#ffffff33'))+rect(-11,-31,22,31,dark,3)+rect(-7,-27,14,26,wood)+rect(2,-16,3,3,'#ffcb52')+[-34,19].map(x=>rect(x,-30,15,17,dark)+rect(x+3,-27,9,9,'#efa846')+rect(x+6,-27,2,10,dark)+rect(x-2,-12,19,3,wood)).join('')}
+function sign(t,x,y){return at(x,y,rect(-43,-14,86,20,'#203c31',6)+'<text text-anchor="middle" fill="#fff5d5" font-size="12" font-weight="600">'+t+'</text>')}
+function farm(green){return rect(-73,-78,146,80,'#84552e',5)+many(6,j=>rect(-70,-75+j*13,140,9,'#af7641')+many(11,i=>at(-63+i*12,-67+j*13,green?oval(0,0,6,4,'#497541')+oval(-2,-2,4,3,'#9cc945'):path('M-4 0L-6 -10 -1 -5 1 -14 3 -6 6 -10 4 0Z',rnd(2)?'#ffcd46':'#ffe582'))))}
+function fence(){return rect(-70,-12,140,5,wood)+many(8,i=>rect(-71+20*i,-19,5,21,'#d4a266'))}
+function build(){
+let s=rect(0,0,1100,550,'#93b968')+many(175,i=>oval(rnd(1100),rnd(550),rnd(40)+10,rnd(18)+4,'#69954b44'))+many(950,i=>rect(rnd(1100),rnd(550),rnd(6)+2,2,['#7ca557','#bfd574','#fff0a5'][rnd(3)]))
+s+='<g id="seasonTint"></g>'
+let river='M1038 -20Q1120 95 1064 212T1064 405L1040 590'
+s+=path(river,'#658e60',70)+path(river,'#b4d9b7',55)+path(river,'#52b5bc',48)+path(river,'#7bd0cd',33)
+let roads=ys.map(y=>'M80 '+y+'H1020').join('')+xs.map(x=>'M'+x+' 153V493').join('')
+s+=path(roads,'#ae985e',35)+path(roads,'#e1c080',31)+path(roads,'#eacc93',23)
+s+=many(340,i=>i%2?rect(xs[rnd(5)]+rnd(22)-11,152+rnd(340),4,2,'#c7a670'):rect(86+rnd(920),ys[rnd(3)]+rnd(24)-12,5,2,'#c7a670'))
+s+=many(52,i=>tree(i*22,25+rnd(17),.8))+many(22,i=>tree(rnd(56),i*26,.85))+many(30,i=>tree(81+rnd(126),75+rnd(41),.6+rnd(5)/10))
+s+=at(348,111,farm(false))+at(752,111,farm(true))
+s+=at(550,110,house('#505d78')+[-64,39].map(x=>rect(x,-61,27,61,'#697475')+rect(x,-61,20,59,'#b2b6aa')+rect(x+8,-44,5,13,dark)+many(3,i=>rect(x+i*10,-68,7,10,'#b2b6aa'))).join('')+rect(0,-101,3,29,dark)+path('M3 -101H31L22 -93 31 -86H3Z','#bd4038'))
+s+=at(954,112,at(0,-58,fence())+many(3,i=>at(i*41-48,-17-i%2*14,rect(-11,-3,4,10,dark)+rect(8,-3,4,10,dark)+rect(-15,-18,30,17,cream,6)+rect(-8,-18,11,11,dark,4)+rect(9,-20,12,14,dark,3)))+fence())
+s+=at(146,274,path('M-35 0L-22 -66H22L35 0Z',cream)+path('M-36 -64L0 -96 36 -64Z','#a2492d')+rect(-9,-25,18,25,dark)+'<g transform="translate(0 -59)"><g id="wheel">'+many(4,i=>'<g transform="rotate('+90*i+')">'+rect(-2,-55,4,55,dark)+rect(1,-55,11,38,'#f8eaca')+rect(10,-55,2,38,wood)+'</g>')+oval(0,0,6,6,dark)+'</g></g>')
+s+=at(348,274,house('#be492d')+many(3,i=>oval(-56,-6-i*8,13,6,'#f9b552')))
+s+=at(550,273,rect(-63,-52,126,54,wood)+rect(-56,-44,112,29,dark)+many(10,i=>rect(-70+i*14,-68,14,32,i%2?cream:'#bd4533',2))+many(16,i=>oval(i*7-53,-18,4,5,['#fabe4e','#db583c','#98bb57'][i%3])))
+s+=at(752,268,oval(0,-2,34,11,shadow)+rect(-28,-28,56,28,'#858780')+oval(0,-28,28,10,'#bcbdb3')+oval(0,-28,20,6,'#336879')+rect(-26,-61,5,36,wood)+rect(21,-61,5,36,wood)+path('M-40 -58L0 -83 40 -58Z','#834630'))
+s+=at(954,273,house('#487475')+many(4,i=>rect(-80,-9*i-7,37,8,wood,3)+oval(-46,-9*i-3,5,4,cream)))
+xs.forEach((x,i)=>{s+=at(x,447,house(['#b65c39','#557989','#a74432','#b16c32','#865346'][i]))+tree(x-65,437,.75)+at(x+62,437,rect(-10,-20,20,20,wood,3)+rect(-11,-15,22,4,dark))})
+sites.slice(0,10).forEach(([x,y],i)=>s+=sign(places[i],x,y-32))
+s+=many(52,i=>tree(i*22,565+rnd(30),.68))
+$('land').innerHTML=s}
+const colors=['#8c396e','#c44635','#3067a7','#e8e4d7','#ae4928','#337f70','#855631','#5780a0','#476333','#ae5980']
+function sprite(x){
+let color=colors[(x.id-1)%10],hair=['#492d28','#9a4a27','#efac50'][x.id%3]
+return '<g class="walker" id="w'+x.id+'" onclick="inspect('+x.id+')" tabindex="0" onkeydown="if(event.key===\'Enter\')inspect('+x.id+')"><title></title>'+rect(-19,-46,38,52,'transparent')+oval(0,1,13,4,'#30403055')+'<g class="body">'+rect(-7,-10,5,11,dark)+rect(2,-10,5,11,dark)+rect(-11,-22,22,11,color,4)+rect(-11,-15,4,6,'#f4b77a')+rect(7,-15,4,6,'#f4b77a')+rect(-8,-23,16,16,color,2)+rect(-8,-12,16,3,dark)+rect(-2,-12,4,3,'#ffc554')+rect(-9,-37,18,15,hair,3)+rect(-7,-33,14,12,'#ffd098',3)+rect(-5,-30,3,4,dark)+rect(3,-30,3,4,dark)+(x.job==0?path('M-10 -35L-11 -45 -4 -40 0 -46 5 -40 10 -45 9 -35Z','#ffcb32'):x.job==1||x.job==2?rect(-13,-36,26,4,'#d39333')+rect(-8,-42,16,7,'#ffdb68'):x.f?rect(-8,-39,16,4,color):'')+'</g><text y="17" text-anchor="middle" font-size="12" font-weight="700" fill="white" stroke="#283c2e" stroke-width="3" paint-order="stroke">'+x.name+'</text></g>'}
+let phase=0,clock=0,stamp=0,roster='',settled=false
+function route(a,b,t){
+let dx=b[0]-a[0],dy=b[1]-a[1],l=Math.abs(dx)+Math.abs(dy),z=l*Math.min(1,Math.max(0,t))
+return [a[0]+Math.sign(dx)*Math.min(z,Math.abs(dx)),a[1]+Math.sign(dy)*Math.max(0,z-Math.abs(dx))]}
+function lineup(group,x){
+let i=Math.max(0,group.indexOf(x)),n=Math.min(5,group.length-5*Math.floor(i/5))
+return [(i%5-(n-1)/2)*46,Math.floor(i/5)*36]}
+function employer(){return people.filter(y=>adult(y)&&y.job>0&&y.job<8&&y.c>400).sort((a,b)=>b.c-a.c)[0]}
+function place(x){
+if(!x.worksite){let boss=[8,9].includes(x.job)?employer():null;x.employer=boss?.id;x.worksite=sites[boss?boss.job:x.job]}
+let h=home(x),w=x.worksite,m=x.traded?market:w
+let a=lineup(people.filter(y=>home(y)[0]==h[0]),x)
+let b=lineup(people.filter(y=>y.worksite==w),x)
+let c=x.traded?lineup(people.filter(y=>y.traded||y.worksite==market),x):b
+if(w===market&&!x.traded)c=lineup(people.filter(y=>y.traded||y.worksite==market),x)
+function travel(start,end,from,to,t){
+t=Math.max(0,Math.min(1,t))
+if(start===end)return start.map((v,i)=>v+from[i]*(1-t)+to[i]*t)
+let p=route(start,end,t)
+return p.map((v,i)=>v+from[i]*Math.max(0,1-t*6)+to[i]*Math.max(0,t*6-5)+(i?x.id%3*5-5:x.id%4*7-10)*Math.min(1,t*6,(1-t)*6))}
+return phase<.4?travel(h,w,a,b,phase/.34):phase<.7?travel(w,m,b,c,(phase-.4)/.22):travel(m,h,c,a,(phase-.7)/.28)}
+function draw(){
+let key=people.map(x=>x.id+'-'+x.job).join()
+if(key!=roster){$('actors').innerHTML=people.map(sprite).join('');roster=key}
+for(let x of people)if(!x.worksite){let boss=[8,9].includes(x.job)?employer():null;x.employer=boss?.id;x.worksite=sites[boss?boss.job:x.job]}
+for(let x of people){
+let el=$('w'+x.id),[u,v]=place(x)
+let walking=phase<.34||(x.traded&&phase>=.4&&phase<.62)||(phase>=.7&&phase<.98)
+let step=walking?Math.sin(clock*13+x.id):0
+el.setAttribute('transform','translate('+u+' '+v+') scale('+(adult(x)?1:.75)+')')
+let body=el.querySelector('.body')
+body.setAttribute('transform','translate(0 '+(-Math.abs(step)*2)+') rotate('+step*5+')')
+body.children[0].setAttribute('y',-10+step*3);body.children[1].setAttribute('y',-10-step*3)
+el.firstChild.textContent=label(x)+' • '+(phase<.34?'Droga do pracy':phase>=.7?'Powrót do domu':x.traded?'Targ':jobs[x.job])+' • '+fmt(x.c)
+}
+$('wheel').setAttribute('transform','rotate('+clock*22+')')
+$('time').textContent=!people.length?'Koniec':phase<.34?'Poranek · droga do pracy':phase<.4?'Praca':phase<.7?'Popołudnie · handel':'Wieczór · powrót'
+}
+function frame(now){
+let dt=stamp?Math.min(.1,(now-stamp)/1000):0;stamp=now
+if(playing&&people.length){
+clock+=dt;phase+=dt*Number($('speed').value)
+if(phase>=.4&&!settled){settled=true;tick();render()}
+if(phase>=1){phase%=1;settled=false;people.forEach(x=>{x.traded=false;x.employer=null;x.worksite=null});render()}
+draw()}
+requestAnimationFrame(frame)}
+build();eventLog('Założenie Brzezin • 10 mieszkańców i 500 monet');render();draw();requestAnimationFrame(frame)
+
 </script></html>
